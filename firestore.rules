@@ -1,0 +1,52 @@
+rules_version = '2';
+
+// PathFinder — Peraturan Keselamatan Cloud Firestore (Pelan Spark Percuma)
+// Pelawat awam: Baca sahaja (Read-Only) untuk koleksi `nodes` dan `edges`
+// Pembina / Admin: Tulis (Create/Update/Delete) hanya untuk pengguna yang log masuk melalui Firebase Auth (Emel/Kata Laluan)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedInAdmin() {
+      return request.auth != null;
+    }
+
+    function isValidNode(data) {
+      return data.name is string
+        && data.name.size() > 0
+        && data.name.size() <= 120
+        && data.type in ['start', 'junction', 'destination']
+        && data.bearing is number
+        && data.bearing >= 0
+        && data.bearing <= 359
+        && (!('imageData' in data) || (data.imageData is string && data.imageData.size() < 900000));
+    }
+
+    function isValidEdge(data) {
+      return data.from is string
+        && data.to is string
+        && data.from != data.to
+        && data.distanceMeters is number
+        && data.distanceMeters > 0
+        && data.instruction is string
+        && data.turnBearing is number
+        && data.turnBearing >= 0
+        && data.turnBearing <= 359;
+    }
+
+    match /nodes/{nodeId} {
+      allow read: if true;
+      allow create, update: if isSignedInAdmin() && isValidNode(request.resource.data);
+      allow delete: if isSignedInAdmin();
+    }
+
+    match /edges/{edgeId} {
+      allow read: if true;
+      allow create, update: if isSignedInAdmin() && isValidEdge(request.resource.data);
+      allow delete: if isSignedInAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

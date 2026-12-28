@@ -1,0 +1,10 @@
+{
+  "name": "SimpangGuide",
+  "description": "Sistem pandu arah berjalan kaki tanpa GPS berasaskan graf simpang, lakaran seni bina, kod QR dan kompas web.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
