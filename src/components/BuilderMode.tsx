@@ -10,6 +10,7 @@ import {
   Footprints,
   GitBranch,
   MapPin,
+  PanelLeft,
   Pause,
   Play,
   Plus,
@@ -18,6 +19,7 @@ import {
   RotateCcw,
   Trash2,
   Upload,
+  X,
 } from 'lucide-react';
 import { useCompass } from '../hooks/useCompass';
 import { useStepCounter } from '../hooks/useStepCounter';
@@ -68,16 +70,18 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
   const [activeTab, setActiveTab] = useState<BuilderTab>('nodes');
   const [toast, setToast] = useState<string | null>(null);
   const [mapNameInput, setMapNameInput] = useState<string>(graph.mapName);
+  const [nodeDrawerOpen, setNodeDrawerOpen] = useState<boolean>(false);
 
   const compass = useCompass(0);
 
-  // Node Form State
-  const [editingNodeId, setEditingNodeId] = useState<string | null>(null);
-  const [nodeName, setNodeName] = useState('');
-  const [nodeType, setNodeType] = useState<NodeType>('junction');
-  const [nodeBearing, setNodeBearing] = useState<number>(0);
-  const [nodeNote, setNodeNote] = useState('');
-  const [sceneItems, setSceneItems] = useState<SceneItem[]>([]);
+  // Initialize canvas with first node so the full-screen canvas is rich immediately!
+  const firstNode = graph.nodes[0];
+  const [editingNodeId, setEditingNodeId] = useState<string | null>(firstNode?.id ?? null);
+  const [nodeName, setNodeName] = useState(firstNode?.name ?? '');
+  const [nodeType, setNodeType] = useState<NodeType>(firstNode?.type ?? 'junction');
+  const [nodeBearing, setNodeBearing] = useState<number>(firstNode?.bearing ?? 0);
+  const [nodeNote, setNodeNote] = useState(firstNode?.note ?? '');
+  const [sceneItems, setSceneItems] = useState<SceneItem[]>(firstNode?.sceneItems ?? []);
 
   const jsonImportRef = useRef<HTMLInputElement>(null);
 
@@ -138,7 +142,6 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
     setNodeNote(node.note ?? '');
     setSceneItems(Array.isArray(node.sceneItems) ? node.sceneItems : []);
     setActiveTab('nodes');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleCaptureCompassForNode = async () => {
@@ -177,7 +180,7 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
 
     saveNode(payload);
     showToast(editingNodeId ? t.toastNodeUpdated(cleanName) : t.toastNodeAdded(cleanName));
-    resetNodeForm();
+    setEditingNodeId(id);
   };
 
   const handleDeleteNode = (node: WayfindingNode) => {
@@ -285,73 +288,97 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
     lang
   );
 
+  const isCanvasTab = activeTab === 'nodes';
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-      {/* Builder Title, Instant Save JSON CTA & Workspace Tabs */}
-      <div className="space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <p className="text-xs font-medium text-slate-500">
-              {t.builderModeLabel}
-              <span aria-hidden="true"> · </span>
-              {t.storageJsonLocal}
-            </p>
-            <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mt-1">
-              {t.builderPageTitle}
-            </h1>
-          </div>
+    <div className="relative w-full h-full overflow-hidden">
+      {/* ==================================================================== */}
+      {/* FULL-SCREEN 3D INTERACTIVE CANVAS (ALWAYS THE MAIN STAGE!)           */}
+      {/* ==================================================================== */}
+      <SceneCanvasEditor
+        items={sceneItems}
+        onChange={setSceneItems}
+        interactive={isCanvasTab}
+        hideOverlays={!isCanvasTab}
+      />
 
-          <button
-            type="button"
-            onClick={handleExportJson}
-            className="min-h-[42px] px-4 py-2 rounded-xl bg-[#0F4C81] text-white text-xs sm:text-sm font-semibold hover:bg-[#0B3B66] active:scale-[0.98] transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0"
+      {/* ==================================================================== */}
+      {/* FLOATING TOP BUILDER TOOLBAR OVER THE FULL-SCREEN CANVAS             */}
+      {/* ==================================================================== */}
+      <div className="fixed top-16 left-3 right-3 z-30 pointer-events-none flex flex-wrap items-center justify-between gap-2">
+        <div className="pointer-events-auto flex items-center gap-2 max-w-full overflow-x-auto">
+          {/* Toggle Floating Node Drawer Button (on Canvas Tab) */}
+          {isCanvasTab && (
+            <button
+              type="button"
+              onClick={() => setNodeDrawerOpen((prev) => !prev)}
+              className={`min-h-[42px] px-3.5 rounded-2xl border shadow-lg shadow-sky-900/10 backdrop-blur-xl text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all ${
+                nodeDrawerOpen
+                  ? 'bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white border-transparent'
+                  : 'bg-white/92 text-slate-900 border-sky-100 hover:bg-white'
+              }`}
+            >
+              <PanelLeft className="w-4 h-4 shrink-0" />
+              <span className="max-w-[140px] truncate">
+                {nodeName.trim() || (lang === 'en' ? 'Node & List' : 'Nod & Senarai')}
+              </span>
+            </button>
+          )}
+
+          {/* Segmented Builder Tabs */}
+          <div
+            role="tablist"
+            aria-label={t.builderPageTitle}
+            className="inline-flex items-center gap-1 p-1 rounded-2xl bg-white/92 backdrop-blur-xl border border-sky-100 shadow-lg shadow-sky-900/10"
           >
-            <Download className="w-4 h-4 shrink-0" />
-            {t.saveLocalJsonBtn} ({fullJsonKb} KB)
-          </button>
+            {(
+              [
+                { id: 'nodes', label: t.tabNodes, icon: MapPin },
+                { id: 'edges', label: t.tabEdges, icon: GitBranch },
+                { id: 'qr', label: t.tabQr, icon: QrCode },
+                { id: 'data', label: t.tabData, icon: FileJson },
+              ] as const
+            ).map((tab) => {
+              const Icon = tab.icon;
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`min-h-[34px] px-3 py-1 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+                    active
+                      ? 'bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <span className="hidden sm:inline">{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div
-          role="tablist"
-          aria-label={t.builderPageTitle}
-          className="inline-flex items-center gap-1 p-1 bg-slate-200/70 rounded-xl max-w-full overflow-x-auto"
+        {/* Floating Quick Save JSON Button */}
+        <button
+          type="button"
+          onClick={handleExportJson}
+          className="pointer-events-auto min-h-[42px] px-3.5 rounded-2xl bg-gradient-to-r from-[#059669] to-[#0D9488] text-white text-xs font-bold hover:brightness-105 active:scale-[0.98] shadow-lg shadow-emerald-600/25 transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0"
         >
-          {(
-            [
-              { id: 'nodes', label: t.tabNodes, icon: MapPin },
-              { id: 'edges', label: t.tabEdges, icon: GitBranch },
-              { id: 'qr', label: t.tabQr, icon: QrCode },
-              { id: 'data', label: t.tabData, icon: FileJson },
-            ] as const
-          ).map((tab) => {
-            const Icon = tab.icon;
-            const active = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveTab(tab.id)}
-                className={`min-h-[42px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
-                  active
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <Icon className="w-4 h-4 shrink-0" />
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
+          <Download className="w-3.5 h-3.5 shrink-0" />
+          <span className="hidden sm:inline">{t.saveLocalJsonBtn}</span>
+          <span className="font-mono">({fullJsonKb} KB)</span>
+        </button>
       </div>
 
-      {/* Inline Toast Feedback */}
+      {/* Floating Toast Notification Over Canvas */}
       {toast && (
         <div
           role="status"
-          className="rounded-xl bg-slate-900 text-white px-4 py-3 text-sm font-medium flex items-center gap-2"
+          className="fixed top-28 left-1/2 -translate-x-1/2 z-50 rounded-2xl bg-slate-900/95 backdrop-blur-md text-white px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2 whitespace-nowrap"
         >
           <Check className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{toast}</span>
@@ -359,32 +386,38 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
       )}
 
       {/* ==================================================================== */}
-      {/* TAB 1: ADD / EDIT NODES + INTERACTIVE PICK-AND-PLACE CANVAS EDITOR   */}
+      {/* FLOATING LEFT NODE INSPECTOR & LIST DRAWER (ON CANVAS TAB)           */}
       {/* ==================================================================== */}
-      {activeTab === 'nodes' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <form
-            onSubmit={handleSaveNode}
-            className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="font-display text-lg font-bold text-slate-900">
-                {editingNodeId ? t.editNodeHeading(editingNodeId) : t.addNodeHeading}
-              </h2>
-              {editingNodeId && (
-                <button
-                  type="button"
-                  onClick={resetNodeForm}
-                  className="text-xs font-semibold text-slate-600 hover:text-slate-900 whitespace-nowrap"
-                >
-                  {t.cancelEditBtn}
-                </button>
-              )}
+      {isCanvasTab && nodeDrawerOpen && (
+        <aside className="fixed top-28 bottom-28 left-3 z-30 w-[calc(100vw-24px)] max-w-sm rounded-3xl bg-white/95 backdrop-blur-xl border border-sky-100 shadow-2xl shadow-sky-900/15 flex flex-col overflow-hidden">
+          <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2">
+            <h2 className="font-display text-sm font-extrabold text-slate-900 truncate">
+              {editingNodeId ? t.editNodeHeading(editingNodeId) : t.addNodeHeading}
+            </h2>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={resetNodeForm}
+                className="min-h-[32px] px-2.5 rounded-lg bg-sky-50 text-[#0284C7] text-[11px] font-bold hover:bg-sky-100 flex items-center gap-1 whitespace-nowrap"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                {lang === 'en' ? 'New' : 'Baru'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setNodeDrawerOpen(false)}
+                aria-label="Close drawer"
+                className="min-h-[32px] min-w-[32px] rounded-lg text-slate-500 hover:bg-slate-100 flex items-center justify-center"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="flex-1 overflow-y-auto p-4 space-y-4">
+            <form onSubmit={handleSaveNode} className="space-y-3.5">
               <div>
-                <label htmlFor="node-name" className="block text-sm font-semibold text-slate-900 mb-1.5">
+                <label htmlFor="node-name" className="block text-xs font-bold text-slate-800 mb-1">
                   {t.nodeNameLabel}
                 </label>
                 <input
@@ -394,108 +427,85 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                   value={nodeName}
                   onChange={(e) => setNodeName(e.target.value)}
                   placeholder={t.nodeNamePlaceholder}
-                  className="w-full min-h-[48px] rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F4C81]"
+                  className="w-full min-h-[42px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
                 />
               </div>
 
               <div>
-                <label htmlFor="node-type" className="block text-sm font-semibold text-slate-900 mb-1.5">
+                <label htmlFor="node-type" className="block text-xs font-bold text-slate-800 mb-1">
                   {t.nodeTypeLabel}
                 </label>
                 <select
                   id="node-type"
                   value={nodeType}
                   onChange={(e) => setNodeType(e.target.value as NodeType)}
-                  className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F4C81]"
+                  className="w-full min-h-[42px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
                 >
                   <option value="start">{t.nodeTypeStartOpt}</option>
                   <option value="junction">{t.nodeTypeJunctionOpt}</option>
                   <option value="destination">{t.nodeTypeDestOpt}</option>
                 </select>
               </div>
-            </div>
 
-            {/* Interactive Pick-and-Place Canvas Scene Builder */}
-            <div className="pt-1">
-              <SceneCanvasEditor items={sceneItems} onChange={setSceneItems} />
-            </div>
+              {/* Compass Bearing */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="node-bearing-slider" className="text-xs font-bold text-slate-800">
+                    {t.bearingHeadingLabel}
+                  </label>
+                  <button
+                    type="button"
+                    onClick={handleCaptureCompassForNode}
+                    className="min-h-[30px] px-2.5 rounded-lg bg-slate-900 text-white text-[11px] font-bold hover:bg-slate-800 flex items-center gap-1 whitespace-nowrap"
+                  >
+                    <Compass className="w-3 h-3 shrink-0" />
+                    {formatDegrees(compass.heading)}
+                  </button>
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    id="node-bearing-slider"
+                    type="range"
+                    min={0}
+                    max={359}
+                    value={nodeBearing}
+                    onChange={(e) => setNodeBearing(Number(e.target.value))}
+                    className="compass-slider flex-1"
+                  />
+                  <span className="font-mono text-xs font-bold text-[#0284C7] tabular-nums w-24 text-right">
+                    {formatDegrees(nodeBearing)} {formatBearingCardinal(nodeBearing, lang)}
+                  </span>
+                </div>
+              </div>
 
-            {/* Compass Bearing Capture + Manual Degree Slider */}
-            <div className="space-y-2.5 pt-2 border-t border-slate-100">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <label htmlFor="node-bearing-slider" className="text-sm font-semibold text-slate-900">
-                  {t.bearingHeadingLabel}
+              <div>
+                <label htmlFor="node-note" className="block text-xs font-bold text-slate-800 mb-1">
+                  {t.nodeNoteLabel}
                 </label>
-                <button
-                  type="button"
-                  onClick={handleCaptureCompassForNode}
-                  className="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 active:scale-[0.98] transition-all flex items-center gap-1.5 whitespace-nowrap"
-                >
-                  <Compass className="w-3.5 h-3.5 shrink-0" />
-                  {t.captureHeadingBtn(formatDegrees(compass.heading))}
-                </button>
-              </div>
-
-              <div className="flex items-center gap-3">
                 <input
-                  id="node-bearing-slider"
-                  type="range"
-                  min={0}
-                  max={359}
-                  value={nodeBearing}
-                  onChange={(e) => setNodeBearing(Number(e.target.value))}
-                  className="compass-slider flex-1"
+                  id="node-note"
+                  type="text"
+                  value={nodeNote}
+                  onChange={(e) => setNodeNote(e.target.value)}
+                  placeholder={t.nodeNotePlaceholder}
+                  className="w-full min-h-[42px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
                 />
-                <span className="font-mono text-sm font-bold text-[#0F4C81] tabular-nums w-32 text-right">
-                  {formatDegrees(nodeBearing)} {formatBearingCardinal(nodeBearing, lang)}
-                </span>
-              </div>
-            </div>
-
-            {/* Optional Landmark Note */}
-            <div>
-              <label htmlFor="node-note" className="block text-sm font-semibold text-slate-900 mb-1.5">
-                {t.nodeNoteLabel}
-              </label>
-              <input
-                id="node-note"
-                type="text"
-                value={nodeNote}
-                onChange={(e) => setNodeNote(e.target.value)}
-                placeholder={t.nodeNotePlaceholder}
-                className="w-full min-h-[48px] rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F4C81]"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="w-full min-h-[52px] rounded-xl bg-[#0F4C81] text-white font-display font-bold text-sm hover:bg-[#0B3B66] active:scale-[0.99] transition-all flex items-center justify-center gap-2 whitespace-nowrap"
-            >
-              <Plus className="w-4 h-4 shrink-0" />
-              {editingNodeId ? t.saveNodeChangesBtn : t.saveNodeNewBtn}
-            </button>
-          </form>
-
-          {/* Right: Node Inventory List (with Live Canvas Thumbnails) + Schematic */}
-          <aside className="lg:col-span-5 space-y-5">
-            <CampusSchematic
-              nodes={graph.nodes}
-              edges={graph.edges}
-              currentNodeId={editingNodeId ?? undefined}
-              onSelectNode={(id) => {
-                const found = graph.nodes.find((n) => n.id === id);
-                if (found) handleEditExistingNode(found);
-              }}
-            />
-
-            <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="font-display text-sm font-bold text-slate-900">
-                  {t.nodeListTitle(graph.nodes.length)}
-                </h3>
-                <span className="text-xs text-slate-500">{t.clickEditHint}</span>
               </div>
 
+              <button
+                type="submit"
+                className="w-full min-h-[44px] rounded-xl bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white font-display font-bold text-xs sm:text-sm hover:brightness-105 active:scale-[0.99] shadow-md shadow-sky-500/20 flex items-center justify-center gap-1.5"
+              >
+                <Check className="w-4 h-4 shrink-0" />
+                {editingNodeId ? t.saveNodeChangesBtn : t.saveNodeNewBtn}
+              </button>
+            </form>
+
+            {/* Saved Nodes Inventory List */}
+            <div className="pt-3 border-t border-slate-100 space-y-2">
+              <p className="text-xs font-extrabold text-slate-700">
+                {t.nodeListTitle(graph.nodes.length)}
+              </p>
               <div className="divide-y divide-slate-100">
                 {graph.nodes.map((rawNode) => {
                   const displayNode = localizeNode(rawNode, lang);
@@ -503,41 +513,45 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                   return (
                     <div
                       key={rawNode.id}
-                      className={`py-3 flex items-center justify-between gap-3 ${
-                        isEditing ? 'bg-[#0F4C81]/[0.04] -mx-2 px-2 rounded-xl' : ''
+                      className={`py-2 flex items-center justify-between gap-2 ${
+                        isEditing ? 'bg-sky-50/90 -mx-2 px-2 rounded-xl' : ''
                       }`}
                     >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-14 h-10 rounded-lg border border-slate-200 overflow-hidden bg-white shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => handleEditExistingNode(rawNode)}
+                        className="flex items-center gap-2.5 min-w-0 flex-1 text-left"
+                      >
+                        <div className="w-12 h-9 rounded-lg border border-slate-200 overflow-hidden bg-white shrink-0">
                           <SceneCanvasThumb items={rawNode.sceneItems ?? []} />
                         </div>
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold text-slate-900 truncate">
+                          <p className="text-xs font-bold text-slate-900 truncate">
                             {displayNode.name}
                           </p>
-                          <p className="text-xs text-slate-500 tabular-nums truncate">
+                          <p className="text-[10px] text-slate-500 tabular-nums truncate">
                             {getNodeTypeLabel(rawNode.type, lang)} · {rawNode.sceneItems?.length ?? 0}{' '}
-                            {t.canvasItemsUnit} · {formatDegrees(rawNode.bearing)}
+                            {t.canvasItemsUnit}
                           </p>
                         </div>
-                      </div>
+                      </button>
 
-                      <div className="flex items-center gap-1 shrink-0">
+                      <div className="flex items-center gap-0.5 shrink-0">
                         <button
                           type="button"
                           onClick={() => handleEditExistingNode(rawNode)}
                           aria-label={t.editAria(displayNode.name)}
-                          className="min-h-[40px] min-w-[40px] rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 flex items-center justify-center"
+                          className="min-h-[34px] min-w-[34px] rounded-lg text-slate-600 hover:bg-white flex items-center justify-center"
                         >
-                          <Edit3 className="w-4 h-4" />
+                          <Edit3 className="w-3.5 h-3.5" />
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteNode(rawNode)}
                           aria-label={t.deleteAria(displayNode.name)}
-                          className="min-h-[40px] min-w-[40px] rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-700 flex items-center justify-center"
+                          className="min-h-[34px] min-w-[34px] rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-700 flex items-center justify-center"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     </div>
@@ -545,427 +559,423 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                 })}
               </div>
             </div>
-          </aside>
-        </div>
+          </div>
+        </aside>
       )}
 
       {/* ==================================================================== */}
-      {/* TAB 2: CONNECT NODES (GRAPH EDGES WITH BIDIRECTIONAL ±180° TOGGLE)   */}
+      {/* FLOATING MODAL WORKSPACE OVER CANVAS FOR EDGES / QR / JSON TABS      */}
       {/* ==================================================================== */}
-      {activeTab === 'edges' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <form
-            onSubmit={handleSaveEdge}
-            className="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5"
-          >
-            <div>
-              <h2 className="font-display text-lg font-bold text-slate-900">
-                {t.connectNodesHeading}
-              </h2>
-              <p className="text-xs text-slate-500 mt-0.5">{t.connectNodesSub}</p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label htmlFor="edge-from" className="block text-sm font-semibold text-slate-900 mb-1.5">
-                  {t.fromNodeLabel}
-                </label>
-                <select
-                  id="edge-from"
-                  value={edgeFrom}
-                  onChange={(e) => setEdgeFrom(e.target.value)}
-                  className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F4C81]"
+      {!isCanvasTab && (
+        <div className="fixed inset-x-3 top-28 bottom-3 z-20 flex justify-center pointer-events-none">
+          <div className="pointer-events-auto w-full max-w-6xl h-full rounded-3xl bg-white/94 backdrop-blur-xl border border-sky-100 shadow-2xl shadow-sky-900/15 overflow-y-auto p-4 sm:p-6">
+            {/* TAB 2: CONNECT NODES */}
+            {activeTab === 'edges' && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <form
+                  onSubmit={handleSaveEdge}
+                  className="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-5 space-y-4"
                 >
-                  {graph.nodes.map((n) => (
-                    <option key={n.id} value={n.id}>
-                      {localizeNode(n, lang).name}
-                    </option>
-                  ))}
-                </select>
-              </div>
+                  <div>
+                    <h2 className="font-display text-lg font-bold text-slate-900">
+                      {t.connectNodesHeading}
+                    </h2>
+                    <p className="text-xs text-slate-500 mt-0.5">{t.connectNodesSub}</p>
+                  </div>
 
-              <div>
-                <label htmlFor="edge-to" className="block text-sm font-semibold text-slate-900 mb-1.5">
-                  {t.toNodeLabel}
-                </label>
-                <select
-                  id="edge-to"
-                  value={edgeTo}
-                  onChange={(e) => setEdgeTo(e.target.value)}
-                  className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F4C81]"
-                >
-                  {graph.nodes.map((n) => (
-                    <option key={n.id} value={n.id}>
-                      {localizeNode(n, lang).name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label htmlFor="edge-from" className="block text-xs font-bold text-slate-800 mb-1">
+                        {t.fromNodeLabel}
+                      </label>
+                      <select
+                        id="edge-from"
+                        value={edgeFrom}
+                        onChange={(e) => setEdgeFrom(e.target.value)}
+                        className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                      >
+                        {graph.nodes.map((n) => (
+                          <option key={n.id} value={n.id}>
+                            {localizeNode(n, lang).name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
 
-            {/* Walk-to-Measure Device Sensor Step Counter (Accelerometer + Gyro) */}
-            <div className="rounded-xl border border-[#0F4C81]/25 bg-[#0F4C81]/[0.04] p-4 space-y-3">
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <div>
-                  <p className="text-xs font-bold text-[#0F4C81] flex items-center gap-1.5">
-                    <Footprints className="w-4 h-4 shrink-0" />
-                    {t.builderWalkMeasureTitle}
-                  </p>
-                  <p className="text-xs text-slate-600 mt-0.5">{t.builderWalkMeasureDesc}</p>
-                </div>
-                <span className="font-mono text-sm font-bold text-slate-900 tabular-nums whitespace-nowrap">
-                  {walkCounter.steps} {t.stepsUnit} · {walkCounter.meters}
-                  {t.metersShort}
-                </span>
-              </div>
+                    <div>
+                      <label htmlFor="edge-to" className="block text-xs font-bold text-slate-800 mb-1">
+                        {t.toNodeLabel}
+                      </label>
+                      <select
+                        id="edge-to"
+                        value={edgeTo}
+                        onChange={(e) => setEdgeTo(e.target.value)}
+                        className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                      >
+                        {graph.nodes.map((n) => (
+                          <option key={n.id} value={n.id}>
+                            {localizeNode(n, lang).name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    walkCounter.isTracking ? walkCounter.stop() : void walkCounter.start()
-                  }
-                  className={`min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap ${
-                    walkCounter.isTracking
-                      ? 'bg-slate-900 text-white hover:bg-slate-800'
-                      : 'bg-[#0F4C81] text-white hover:bg-[#0B3B66]'
-                  }`}
-                >
-                  {walkCounter.isTracking ? (
-                    <>
-                      <Pause className="w-3.5 h-3.5 shrink-0" />
-                      {t.builderWalkStopBtn}
-                    </>
-                  ) : (
-                    <>
-                      <Play className="w-3.5 h-3.5 shrink-0" />
-                      {t.builderWalkStartBtn}
-                    </>
-                  )}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => walkCounter.addManualSteps(1)}
-                  className="min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs font-semibold hover:bg-slate-50 active:scale-[0.98] whitespace-nowrap"
-                >
-                  {t.stepSensorManualBtn}
-                </button>
-                <button
-                  type="button"
-                  onClick={walkCounter.reset}
-                  className="min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-semibold hover:bg-slate-50 flex items-center gap-1 whitespace-nowrap"
-                >
-                  <RotateCcw className="w-3.5 h-3.5 shrink-0" />
-                  {t.stepSensorResetBtn}
-                </button>
-              </div>
+                  {/* Walk-to-Measure Device Sensor Step Counter */}
+                  <div className="rounded-2xl border border-sky-200 bg-sky-50/70 p-3.5 space-y-2.5">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <p className="text-xs font-bold text-[#0284C7] flex items-center gap-1.5">
+                          <Footprints className="w-4 h-4 shrink-0" />
+                          {t.builderWalkMeasureTitle}
+                        </p>
+                        <p className="text-xs text-slate-600 mt-0.5">{t.builderWalkMeasureDesc}</p>
+                      </div>
+                      <span className="font-mono text-sm font-bold text-slate-900 tabular-nums whitespace-nowrap">
+                        {walkCounter.steps} {t.stepsUnit} · {walkCounter.meters}
+                        {t.metersShort}
+                      </span>
+                    </div>
 
-              {walkCounter.permissionState === 'denied' && (
-                <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
-                  {t.stepSensorDeniedNote}
-                </p>
-              )}
-            </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          walkCounter.isTracking ? walkCounter.stop() : void walkCounter.start()
+                        }
+                        className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
+                          walkCounter.isTracking
+                            ? 'bg-slate-900 text-white hover:bg-slate-800'
+                            : 'bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white'
+                        }`}
+                      >
+                        {walkCounter.isTracking ? (
+                          <>
+                            <Pause className="w-3.5 h-3.5 shrink-0" />
+                            {t.builderWalkStopBtn}
+                          </>
+                        ) : (
+                          <>
+                            <Play className="w-3.5 h-3.5 shrink-0" />
+                            {t.builderWalkStartBtn}
+                          </>
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => walkCounter.addManualSteps(1)}
+                        className="min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs font-semibold hover:bg-slate-50 whitespace-nowrap"
+                      >
+                        {t.stepSensorManualBtn}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={walkCounter.reset}
+                        className="min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-semibold hover:bg-slate-50 flex items-center gap-1 whitespace-nowrap"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+                        {t.stepSensorResetBtn}
+                      </button>
+                    </div>
 
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label htmlFor="edge-meters" className="block text-sm font-semibold text-slate-900 mb-1.5">
-                  {t.distanceMetersLabel}
-                </label>
-                <input
-                  id="edge-meters"
-                  type="number"
-                  min={1}
-                  max={2000}
-                  value={edgeMeters}
-                  onChange={(e) => handleMetersChange(Number(e.target.value))}
-                  className="w-full min-h-[48px] rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F4C81]"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="edge-steps" className="block text-sm font-semibold text-slate-900 mb-1.5">
-                  {t.distanceStepsLabel}
-                </label>
-                <input
-                  id="edge-steps"
-                  type="number"
-                  min={1}
-                  max={3000}
-                  value={edgeSteps}
-                  onChange={(e) => setEdgeSteps(Math.max(1, Number(e.target.value) || 1))}
-                  className="w-full min-h-[48px] rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F4C81]"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label htmlFor="edge-instruction" className="block text-sm font-semibold text-slate-900 mb-1.5">
-                {t.turnInstructionLabel}
-              </label>
-              <div className="flex flex-wrap gap-1.5 mb-2.5">
-                {TURN_INSTRUCTION_PAIRS.map((pair) => {
-                  const isActive =
-                    edgeInstruction.toLowerCase() === pair.ms.toLowerCase() ||
-                    edgeInstruction.toLowerCase() === pair.en.toLowerCase();
-                  return (
-                    <button
-                      key={pair.ms}
-                      type="button"
-                      onClick={() => setEdgeInstruction(pair.ms)}
-                      className={`min-h-[36px] px-3 py-1 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap ${
-                        isActive
-                          ? 'bg-[#0F4C81] text-white border-[#0F4C81]'
-                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                      }`}
-                    >
-                      {pair[lang]}
-                    </button>
-                  );
-                })}
-              </div>
-              <input
-                id="edge-instruction"
-                type="text"
-                required
-                value={translateInstruction(edgeInstruction, lang)}
-                onChange={(e) => setEdgeInstruction(e.target.value)}
-                placeholder={t.customInstructionPlaceholder}
-                className="w-full min-h-[46px] rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F4C81]"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <label htmlFor="edge-bearing-slider" className="text-sm font-semibold text-slate-900">
-                  {t.turnBearingLabel}
-                </label>
-                <button
-                  type="button"
-                  onClick={() => setEdgeBearing(compass.heading)}
-                  className="min-h-[38px] px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 flex items-center gap-1.5 whitespace-nowrap"
-                >
-                  <Compass className="w-3.5 h-3.5 shrink-0" />
-                  {t.useCompassBtn(formatDegrees(compass.heading))}
-                </button>
-              </div>
-              <div className="flex items-center gap-3">
-                <input
-                  id="edge-bearing-slider"
-                  type="range"
-                  min={0}
-                  max={359}
-                  value={edgeBearing}
-                  onChange={(e) => setEdgeBearing(Number(e.target.value))}
-                  className="compass-slider flex-1"
-                />
-                <span className="font-mono text-sm font-bold text-[#0F4C81] tabular-nums w-32 text-right">
-                  {formatDegrees(edgeBearing)} {formatBearingCardinal(edgeBearing, lang)}
-                </span>
-              </div>
-            </div>
-
-            <div>
-              <label htmlFor="edge-note" className="block text-sm font-semibold text-slate-900 mb-1.5">
-                {t.edgeNoteLabel}
-              </label>
-              <input
-                id="edge-note"
-                type="text"
-                value={edgeNote}
-                onChange={(e) => setEdgeNote(e.target.value)}
-                placeholder={t.edgeNotePlaceholder}
-                className="w-full min-h-[46px] rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F4C81]"
-              />
-            </div>
-
-            <label className="flex items-start gap-3 p-4 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={bidirectional}
-                onChange={(e) => setBidirectional(e.target.checked)}
-                className="mt-1 w-5 h-5 accent-[#0F4C81] rounded"
-              />
-              <div className="text-sm">
-                <span className="font-semibold text-slate-900 flex items-center gap-1.5">
-                  <ArrowLeftRight className="w-4 h-4 text-[#0F4C81]" />
-                  {t.bidirectionalTitle}
-                </span>
-                <p className="text-xs text-slate-600 mt-0.5 tabular-nums">
-                  {t.bidirectionalDesc(
-                    formatDegrees(reverseBearing(edgeBearing)),
-                    displayedReverseInstruction
-                  )}
-                </p>
-              </div>
-            </label>
-
-            <button
-              type="submit"
-              className="w-full min-h-[52px] rounded-xl bg-[#0F4C81] text-white font-display font-bold text-sm hover:bg-[#0B3B66] active:scale-[0.99] transition-all flex items-center justify-center gap-2 whitespace-nowrap"
-            >
-              <GitBranch className="w-4 h-4 shrink-0" />
-              {t.saveEdgeBtn}
-            </button>
-          </form>
-
-          <aside className="lg:col-span-6 space-y-5">
-            <CampusSchematic nodes={graph.nodes} edges={graph.edges} />
-
-            <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5">
-              <h3 className="font-display text-sm font-bold text-slate-900 mb-3">
-                {t.edgeListTitle(graph.edges.length)}
-              </h3>
-              <div className="divide-y divide-slate-100 max-h-[420px] overflow-y-auto">
-                {graph.edges.map((edge) => (
-                  <div
-                    key={edge.id}
-                    className="py-3 flex items-center justify-between gap-3"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-slate-900 truncate">
-                        {nodeNameById(edge.from)} → {nodeNameById(edge.to)}
+                    {walkCounter.permissionState === 'denied' && (
+                      <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                        {t.stepSensorDeniedNote}
                       </p>
-                      <p className="text-xs text-slate-500 tabular-nums mt-0.5">
-                        {translateInstruction(edge.instruction, lang)} · {edge.distanceMeters}
-                        {t.metersShort} ({edge.distanceSteps} {t.stepsUnit}) ·{' '}
-                        {formatDegrees(edge.turnBearing)}{' '}
-                        {formatBearingCardinal(edge.turnBearing, lang)}
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label htmlFor="edge-meters" className="block text-xs font-bold text-slate-800 mb-1">
+                        {t.distanceMetersLabel}
+                      </label>
+                      <input
+                        id="edge-meters"
+                        type="number"
+                        min={1}
+                        max={2000}
+                        value={edgeMeters}
+                        onChange={(e) => handleMetersChange(Number(e.target.value))}
+                        className="w-full min-h-[44px] rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="edge-steps" className="block text-xs font-bold text-slate-800 mb-1">
+                        {t.distanceStepsLabel}
+                      </label>
+                      <input
+                        id="edge-steps"
+                        type="number"
+                        min={1}
+                        max={3000}
+                        value={edgeSteps}
+                        onChange={(e) => setEdgeSteps(Math.max(1, Number(e.target.value) || 1))}
+                        className="w-full min-h-[44px] rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="edge-instruction" className="block text-xs font-bold text-slate-800 mb-1">
+                      {t.turnInstructionLabel}
+                    </label>
+                    <div className="flex flex-wrap gap-1.5 mb-2">
+                      {TURN_INSTRUCTION_PAIRS.map((pair) => {
+                        const isActive =
+                          edgeInstruction.toLowerCase() === pair.ms.toLowerCase() ||
+                          edgeInstruction.toLowerCase() === pair.en.toLowerCase();
+                        return (
+                          <button
+                            key={pair.ms}
+                            type="button"
+                            onClick={() => setEdgeInstruction(pair.ms)}
+                            className={`min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors whitespace-nowrap ${
+                              isActive
+                                ? 'bg-[#0284C7] text-white border-[#0284C7]'
+                                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                            }`}
+                          >
+                            {pair[lang]}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <input
+                      id="edge-instruction"
+                      type="text"
+                      required
+                      value={translateInstruction(edgeInstruction, lang)}
+                      onChange={(e) => setEdgeInstruction(e.target.value)}
+                      placeholder={t.customInstructionPlaceholder}
+                      className="w-full min-h-[42px] rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <label htmlFor="edge-bearing-slider" className="text-xs font-bold text-slate-800">
+                        {t.turnBearingLabel}
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => setEdgeBearing(compass.heading)}
+                        className="min-h-[34px] px-2.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 flex items-center gap-1 whitespace-nowrap"
+                      >
+                        <Compass className="w-3.5 h-3.5 shrink-0" />
+                        {t.useCompassBtn(formatDegrees(compass.heading))}
+                      </button>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <input
+                        id="edge-bearing-slider"
+                        type="range"
+                        min={0}
+                        max={359}
+                        value={edgeBearing}
+                        onChange={(e) => setEdgeBearing(Number(e.target.value))}
+                        className="compass-slider flex-1"
+                      />
+                      <span className="font-mono text-xs font-bold text-[#0284C7] tabular-nums w-28 text-right">
+                        {formatDegrees(edgeBearing)} {formatBearingCardinal(edgeBearing, lang)}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="edge-note" className="block text-xs font-bold text-slate-800 mb-1">
+                      {t.edgeNoteLabel}
+                    </label>
+                    <input
+                      id="edge-note"
+                      type="text"
+                      value={edgeNote}
+                      onChange={(e) => setEdgeNote(e.target.value)}
+                      placeholder={t.edgeNotePlaceholder}
+                      className="w-full min-h-[42px] rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                    />
+                  </div>
+
+                  <label className="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={bidirectional}
+                      onChange={(e) => setBidirectional(e.target.checked)}
+                      className="mt-1 w-4 h-4 accent-[#0284C7] rounded"
+                    />
+                    <div className="text-xs">
+                      <span className="font-bold text-slate-900 flex items-center gap-1.5">
+                        <ArrowLeftRight className="w-3.5 h-3.5 text-[#0284C7]" />
+                        {t.bidirectionalTitle}
+                      </span>
+                      <p className="text-slate-600 mt-0.5 tabular-nums">
+                        {t.bidirectionalDesc(
+                          formatDegrees(reverseBearing(edgeBearing)),
+                          displayedReverseInstruction
+                        )}
                       </p>
                     </div>
+                  </label>
+
+                  <button
+                    type="submit"
+                    className="w-full min-h-[48px] rounded-xl bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white font-display font-bold text-sm hover:brightness-105 flex items-center justify-center gap-2"
+                  >
+                    <GitBranch className="w-4 h-4 shrink-0" />
+                    {t.saveEdgeBtn}
+                  </button>
+                </form>
+
+                <aside className="lg:col-span-6 space-y-4">
+                  <CampusSchematic nodes={graph.nodes} edges={graph.edges} />
+                  <div className="bg-white border border-slate-200 rounded-2xl p-4">
+                    <h3 className="font-display text-sm font-bold text-slate-900 mb-2">
+                      {t.edgeListTitle(graph.edges.length)}
+                    </h3>
+                    <div className="divide-y divide-slate-100 max-h-[380px] overflow-y-auto">
+                      {graph.edges.map((edge) => (
+                        <div key={edge.id} className="py-2.5 flex items-center justify-between gap-2">
+                          <div className="min-w-0">
+                            <p className="text-xs sm:text-sm font-semibold text-slate-900 truncate">
+                              {nodeNameById(edge.from)} → {nodeNameById(edge.to)}
+                            </p>
+                            <p className="text-xs text-slate-500 tabular-nums mt-0.5">
+                              {translateInstruction(edge.instruction, lang)} · {edge.distanceMeters}
+                              {t.metersShort} ({edge.distanceSteps} {t.stepsUnit}) ·{' '}
+                              {formatDegrees(edge.turnBearing)}
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              deleteEdge(edge.id);
+                              showToast(t.toastEdgeDeleted);
+                            }}
+                            aria-label={t.deleteEdgeAria}
+                            className="min-h-[36px] min-w-[36px] rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-700 flex items-center justify-center shrink-0"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            )}
+
+            {/* TAB 3: QR CODE GENERATOR */}
+            {activeTab === 'qr' && (
+              <QrGeneratorPanel nodes={graph.nodes} onTestVisitorStart={onTestVisitorStart} />
+            )}
+
+            {/* TAB 4: LOCAL JSON EXPORT / IMPORT */}
+            {activeTab === 'data' && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <section className="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-5 space-y-5">
+                  <form onSubmit={handleSaveMapName} className="space-y-2 pb-4 border-b border-slate-100">
+                    <label htmlFor="map-name-input" className="block text-sm font-bold text-slate-900">
+                      {t.mapNameLabel}
+                    </label>
+                    <div className="flex items-stretch gap-2">
+                      <input
+                        id="map-name-input"
+                        type="text"
+                        value={mapNameInput}
+                        onChange={(e) => setMapNameInput(e.target.value)}
+                        placeholder={t.mapNamePlaceholder}
+                        className="flex-1 min-h-[44px] rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                      />
+                      <button
+                        type="submit"
+                        className="min-h-[44px] px-4 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold hover:bg-slate-800 whitespace-nowrap shrink-0"
+                      >
+                        {t.saveMapNameBtn}
+                      </button>
+                    </div>
+                  </form>
+
+                  <div>
+                    <h2 className="font-display text-lg font-bold text-slate-900">{t.backupHeading}</h2>
+                    <p className="text-xs sm:text-sm text-slate-600 mt-1">{t.backupSub}</p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <button
                       type="button"
-                      onClick={() => {
-                        deleteEdge(edge.id);
-                        showToast(t.toastEdgeDeleted);
-                      }}
-                      aria-label={t.deleteEdgeAria}
-                      className="min-h-[40px] min-w-[40px] rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-700 flex items-center justify-center shrink-0"
+                      onClick={handleExportJson}
+                      className="min-h-[46px] px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 whitespace-nowrap"
                     >
-                      <Trash2 className="w-4 h-4" />
+                      <Download className="w-4 h-4 shrink-0" />
+                      {t.exportJsonBtn}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => jsonImportRef.current?.click()}
+                      className="min-h-[46px] px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 font-bold text-xs sm:text-sm hover:bg-slate-50 flex items-center justify-center gap-1.5 whitespace-nowrap"
+                    >
+                      <Upload className="w-4 h-4 shrink-0" />
+                      {t.importJsonBtn}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleCopyJson}
+                      className="min-h-[46px] px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 font-bold text-xs sm:text-sm hover:bg-slate-50 flex items-center justify-center gap-1.5 whitespace-nowrap"
+                    >
+                      <Copy className="w-4 h-4 shrink-0" />
+                      {t.copyJsonBtn}
+                    </button>
+
+                    <input
+                      ref={jsonImportRef}
+                      type="file"
+                      accept=".json,application/json"
+                      onChange={handleImportJsonFile}
+                      className="hidden"
+                    />
+                  </div>
+
+                  <div className="pt-3 border-t border-slate-100">
+                    <button
+                      type="button"
+                      onClick={handleResetSample}
+                      className="min-h-[42px] px-4 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold hover:bg-slate-100 flex items-center gap-2 whitespace-nowrap"
+                    >
+                      <RefreshCw className="w-3.5 h-3.5 shrink-0" />
+                      {t.restoreSampleBtn}
                     </button>
                   </div>
-                ))}
+                </section>
+
+                <section className="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+                  <div>
+                    <h2 className="font-display text-lg font-bold text-slate-900">
+                      {t.jsonWorkflowHeading}
+                    </h2>
+                    <ol className="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed mt-2">
+                      <li>{t.jsonWorkflowStep1}</li>
+                      <li>{t.jsonWorkflowStep2}</li>
+                      <li>{t.jsonWorkflowStep3}</li>
+                    </ol>
+                  </div>
+
+                  <div className="pt-3 border-t border-slate-100 space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-bold text-slate-800">{t.jsonLivePreviewHeading}</span>
+                      <span className="font-mono text-slate-500 tabular-nums">
+                        {graph.nodes.length} nodes · {graph.edges.length} edges · {fullJsonKb} KB
+                      </span>
+                    </div>
+                    <pre className="max-h-64 overflow-auto rounded-xl bg-slate-900 text-slate-100 p-3.5 font-mono text-[11px] leading-relaxed">
+                      {fullJsonText}
+                    </pre>
+                  </div>
+                </section>
               </div>
-            </div>
-          </aside>
-        </div>
-      )}
-
-      {/* ==================================================================== */}
-      {/* TAB 3: QR CODE GENERATOR                                             */}
-      {/* ==================================================================== */}
-      {activeTab === 'qr' && (
-        <QrGeneratorPanel nodes={graph.nodes} onTestVisitorStart={onTestVisitorStart} />
-      )}
-
-      {/* ==================================================================== */}
-      {/* TAB 4: PURE LOCAL JSON EXPORT / IMPORT & LIVE JSON PREVIEW           */}
-      {/* ==================================================================== */}
-      {activeTab === 'data' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <section className="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5">
-            {/* Map Name Editor */}
-            <form onSubmit={handleSaveMapName} className="space-y-2 pb-5 border-b border-slate-100">
-              <label htmlFor="map-name-input" className="block text-sm font-semibold text-slate-900">
-                {t.mapNameLabel}
-              </label>
-              <div className="flex items-stretch gap-2">
-                <input
-                  id="map-name-input"
-                  type="text"
-                  value={mapNameInput}
-                  onChange={(e) => setMapNameInput(e.target.value)}
-                  placeholder={t.mapNamePlaceholder}
-                  className="flex-1 min-h-[46px] rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F4C81]"
-                />
-                <button
-                  type="submit"
-                  className="min-h-[46px] px-4 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 whitespace-nowrap shrink-0"
-                >
-                  {t.saveMapNameBtn}
-                </button>
-              </div>
-            </form>
-
-            <div>
-              <h2 className="font-display text-lg font-bold text-slate-900">{t.backupHeading}</h2>
-              <p className="text-sm text-slate-600 mt-1">{t.backupSub}</p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <button
-                type="button"
-                onClick={handleExportJson}
-                className="min-h-[48px] px-4 py-2.5 rounded-xl bg-[#0F4C81] text-white font-semibold text-sm hover:bg-[#0B3B66] active:scale-[0.98] transition-all flex items-center justify-center gap-2 whitespace-nowrap"
-              >
-                <Download className="w-4 h-4 shrink-0" />
-                {t.exportJsonBtn}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => jsonImportRef.current?.click()}
-                className="min-h-[48px] px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 font-semibold text-sm hover:bg-slate-50 active:scale-[0.98] transition-all flex items-center justify-center gap-2 whitespace-nowrap"
-              >
-                <Upload className="w-4 h-4 shrink-0" />
-                {t.importJsonBtn}
-              </button>
-
-              <button
-                type="button"
-                onClick={handleCopyJson}
-                className="min-h-[48px] px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 font-semibold text-sm hover:bg-slate-50 active:scale-[0.98] transition-all flex items-center justify-center gap-2 whitespace-nowrap"
-              >
-                <Copy className="w-4 h-4 shrink-0" />
-                {t.copyJsonBtn}
-              </button>
-
-              <input
-                ref={jsonImportRef}
-                type="file"
-                accept=".json,application/json"
-                onChange={handleImportJsonFile}
-                className="hidden"
-              />
-            </div>
-
-            <div className="pt-4 border-t border-slate-100">
-              <button
-                type="button"
-                onClick={handleResetSample}
-                className="min-h-[44px] px-4 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold hover:bg-slate-100 flex items-center gap-2 whitespace-nowrap"
-              >
-                <RefreshCw className="w-3.5 h-3.5 shrink-0" />
-                {t.restoreSampleBtn}
-              </button>
-            </div>
-          </section>
-
-          <section className="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5">
-            <div>
-              <h2 className="font-display text-lg font-bold text-slate-900">
-                {t.jsonWorkflowHeading}
-              </h2>
-              <ol className="list-decimal list-inside space-y-2 text-sm text-slate-700 leading-relaxed mt-3">
-                <li>{t.jsonWorkflowStep1}</li>
-                <li>{t.jsonWorkflowStep2}</li>
-                <li>{t.jsonWorkflowStep3}</li>
-              </ol>
-            </div>
-
-            <div className="pt-4 border-t border-slate-100 space-y-2">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-slate-800">{t.jsonLivePreviewHeading}</span>
-                <span className="font-mono text-slate-500 tabular-nums">
-                  {graph.nodes.length} nodes · {graph.edges.length} edges · {fullJsonKb} KB
-                </span>
-              </div>
-              <pre className="max-h-64 overflow-auto rounded-xl bg-slate-900 text-slate-100 p-3.5 font-mono text-[11px] leading-relaxed">
-                {fullJsonText}
-              </pre>
-            </div>
-          </section>
+            )}
+          </div>
         </div>
       )}
     </div>

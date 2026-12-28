@@ -63,7 +63,6 @@ export default function App() {
         : '/';
     window.history.pushState({}, '', nextUrl);
     setLocationState({ route, startId: route === 'visitor' ? startId ?? null : null, mapUrl: null });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const handleVisitorStartChange = useCallback((nextStartId: string) => {
@@ -73,26 +72,25 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col nav-ambient-bg text-slate-900">
-      {/* Compact Modern 3-Zone Top Bar (56px height) */}
-      <header className="sticky top-0 z-40 h-14 bg-white/85 backdrop-blur-xl border-b border-sky-100/90 shadow-xs shadow-sky-900/[0.03]">
-        <div className="max-w-6xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4 sm:gap-8">
-          {/* Zone 1: Vibrant Gradient Brand Wordmark */}
+    <div className="relative w-screen h-[100dvh] overflow-hidden bg-[#DCEEFB] text-slate-900">
+      {/* Sleek Floating Top HUD Bar Overlaying the Full-Screen 3D Canvas */}
+      <header className="fixed top-2.5 left-3 right-3 z-40 pointer-events-none flex items-center justify-between gap-2">
+        {/* Left Floating Island: Brand Wordmark + Visitor / Builder Switch */}
+        <div className="pointer-events-auto h-11 px-3 sm:px-4 rounded-2xl bg-white/88 backdrop-blur-xl border border-sky-100/90 shadow-lg shadow-sky-900/10 flex items-center gap-4 sm:gap-6">
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               navigateTo('visitor', locationState.startId);
             }}
-            className="font-display text-xl font-extrabold tracking-tight bg-gradient-to-r from-[#0284C7] via-[#2563EB] to-[#059669] bg-clip-text text-transparent whitespace-nowrap shrink-0"
+            className="font-display text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-[#0284C7] via-[#2563EB] to-[#059669] bg-clip-text text-transparent whitespace-nowrap shrink-0"
           >
             PathFinder
           </a>
 
-          {/* Zone 2: Clean Single-Line Navigation Links */}
           <nav
             aria-label={lang === 'en' ? 'Primary navigation' : 'Navigasi utama'}
-            className="flex items-center gap-5 sm:gap-7 text-sm font-medium"
+            className="flex items-center gap-3.5 sm:gap-5 text-xs sm:text-sm font-medium"
           >
             <a
               href="/"
@@ -102,7 +100,7 @@ export default function App() {
               }}
               className={`py-1 transition-colors whitespace-nowrap shrink-0 ${
                 locationState.route === 'visitor'
-                  ? 'text-[#0284C7] font-bold underline underline-offset-8 decoration-2 decoration-[#0284C7]'
+                  ? 'text-[#0284C7] font-bold underline underline-offset-4 decoration-2 decoration-[#0284C7]'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -116,50 +114,50 @@ export default function App() {
               }}
               className={`py-1 transition-colors whitespace-nowrap shrink-0 ${
                 locationState.route === 'builder'
-                  ? 'text-[#0284C7] font-bold underline underline-offset-8 decoration-2 decoration-[#0284C7]'
+                  ? 'text-[#0284C7] font-bold underline underline-offset-4 decoration-2 decoration-[#0284C7]'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               {t.navBuilder}
             </a>
           </nav>
+        </div>
 
-          {/* Zone 3: Dual-Language BM | EN Switcher */}
-          <div
-            role="group"
-            aria-label={lang === 'en' ? 'Language selector' : 'Pilihan bahasa'}
-            className="inline-flex items-center p-0.5 rounded-xl bg-sky-50/90 border border-sky-200/80 shrink-0"
+        {/* Right Floating Island: Dual-Language BM | EN Switcher */}
+        <div
+          role="group"
+          aria-label={lang === 'en' ? 'Language selector' : 'Pilihan bahasa'}
+          className="pointer-events-auto inline-flex items-center p-1 rounded-2xl bg-white/88 backdrop-blur-xl border border-sky-100/90 shadow-lg shadow-sky-900/10 shrink-0"
+        >
+          <button
+            type="button"
+            onClick={() => setLang('ms')}
+            aria-pressed={lang === 'ms'}
+            className={`min-h-[34px] px-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
+              lang === 'ms'
+                ? 'bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
           >
-            <button
-              type="button"
-              onClick={() => setLang('ms')}
-              aria-pressed={lang === 'ms'}
-              className={`min-h-[34px] px-2.5 rounded-[10px] text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
-                lang === 'ms'
-                  ? 'bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              BM
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang('en')}
-              aria-pressed={lang === 'en'}
-              className={`min-h-[34px] px-2.5 rounded-[10px] text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
-                lang === 'en'
-                  ? 'bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              EN
-            </button>
-          </div>
+            BM
+          </button>
+          <button
+            type="button"
+            onClick={() => setLang('en')}
+            aria-pressed={lang === 'en'}
+            className={`min-h-[34px] px-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
+              lang === 'en'
+                ? 'bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            EN
+          </button>
         </div>
       </header>
 
-      {/* Main Content Workspace */}
-      <main className="flex-1">
+      {/* Full-Screen Canvas Workspace */}
+      <main className="relative w-full h-full">
         {locationState.route === 'builder' ? (
           <BuilderMode
             store={store}

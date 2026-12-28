@@ -10,7 +10,7 @@ export interface StepCounterState {
   sensorActive: boolean;
   gyroTiltDeg: number;
   permissionState: MotionPermissionState;
-  start: () => Promise<void>;
+  start: (skipPermissionRequest?: boolean) => Promise<void>;
   stop: () => void;
   reset: () => void;
   addManualSteps: (count?: number) => void;
@@ -121,11 +121,11 @@ export function useStepCounter(onStep?: (nextSteps: number, nextMeters: number) 
     };
   }, [isTracking, handleDeviceMotion, handleDeviceOrientation]);
 
-  const start = useCallback(async () => {
+  const start = useCallback(async (skipPermissionRequest = false) => {
     if (typeof window === 'undefined') return;
 
     const DME = window.DeviceMotionEvent as MotionEventCtorWithPermission | undefined;
-    if (DME && typeof DME.requestPermission === 'function') {
+    if (!skipPermissionRequest && DME && typeof DME.requestPermission === 'function') {
       try {
         const result = await DME.requestPermission();
         if (result === 'granted') {

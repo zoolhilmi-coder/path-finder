@@ -267,6 +267,16 @@ export const translations = {
       `Simpang "${name}" dicapai — arahan seterusnya dikemas kini automatik`,
     handsFreeTestWalkBtn: 'Simulasi +5 Langkah',
     handsFreeManualFallback: 'Lompat manual',
+    // Off-Course Nav-App Direction Correction
+    offCourseBadge: 'Tersasar Arah',
+    offCourseTurnRight: (deg: number) => `Pusing Kanan ${deg}° untuk kembali ke laluan`,
+    offCourseTurnLeft: (deg: number) => `Pusing Kiri ${deg}° untuk kembali ke laluan`,
+    offCourseUTurn: 'Arah bertentangan — Pusing Balik 180° sekarang',
+    offCourseVoiceRight: (deg: number) => `Tersasar arah. Sila pusing kanan ${deg} darjah.`,
+    offCourseVoiceLeft: (deg: number) => `Tersasar arah. Sila pusing kiri ${deg} darjah.`,
+    offCourseVoiceUTurn: 'Tersasar arah. Sila pusing balik ke arah bertentangan.',
+    onCourseBadge: 'Arah Tepat · Teruskan Berjalan',
+    offCourseTestHint: 'Uji Tersasar',
     // Canvas Scene Editor
     canvasEditorTitle: 'Kanvas Pelan Simpang (Pilih & Seret Item)',
     canvasItemsUnit: 'item',
@@ -509,6 +519,16 @@ export const translations = {
       `Reached "${name}" — next junction direction updated automatically`,
     handsFreeTestWalkBtn: 'Simulate +5 Steps',
     handsFreeManualFallback: 'Manual jump',
+    // Off-Course Nav-App Direction Correction
+    offCourseBadge: 'Off-Course Alert',
+    offCourseTurnRight: (deg: number) => `Turn Right ${deg}° to get back on path`,
+    offCourseTurnLeft: (deg: number) => `Turn Left ${deg}° to get back on path`,
+    offCourseUTurn: 'Wrong way — Make a 180° U-turn now',
+    offCourseVoiceRight: (deg: number) => `Off course. Please turn right ${deg} degrees.`,
+    offCourseVoiceLeft: (deg: number) => `Off course. Please turn left ${deg} degrees.`,
+    offCourseVoiceUTurn: 'Off course. Please make a U-turn.',
+    onCourseBadge: 'On Track · Keep Walking',
+    offCourseTestHint: 'Test Drift',
     // Canvas Scene Editor
     canvasEditorTitle: 'Junction Canvas Scene (Pick & Drag Items)',
     canvasItemsUnit: 'items',

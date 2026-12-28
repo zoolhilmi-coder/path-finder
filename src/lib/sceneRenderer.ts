@@ -69,8 +69,24 @@ export const SCENE_PALETTE: PaletteItemDef[] = [
   {
     kind: 'door',
     category: 'objects',
-    nameMs: 'Pintu',
-    nameEn: 'Door',
+    nameMs: 'Pintu Depan',
+    nameEn: 'Front Door',
+    defaultScale: 1.0,
+    hitRadius: 56,
+  },
+  {
+    kind: 'door-left',
+    category: 'objects',
+    nameMs: 'Pintu Kiri',
+    nameEn: 'Left Door',
+    defaultScale: 1.0,
+    hitRadius: 56,
+  },
+  {
+    kind: 'door-right',
+    category: 'objects',
+    nameMs: 'Pintu Kanan',
+    nameEn: 'Right Door',
     defaultScale: 1.0,
     hitRadius: 56,
   },
@@ -85,8 +101,24 @@ export const SCENE_PALETTE: PaletteItemDef[] = [
   {
     kind: 'lift',
     category: 'objects',
-    nameMs: 'Lif',
-    nameEn: 'Lift / Elevator',
+    nameMs: 'Lif Depan',
+    nameEn: 'Front Lift',
+    defaultScale: 1.0,
+    hitRadius: 68,
+  },
+  {
+    kind: 'lift-left',
+    category: 'objects',
+    nameMs: 'Lif Kiri',
+    nameEn: 'Left Lift',
+    defaultScale: 1.0,
+    hitRadius: 68,
+  },
+  {
+    kind: 'lift-right',
+    category: 'objects',
+    nameMs: 'Lif Kanan',
+    nameEn: 'Right Lift',
     defaultScale: 1.0,
     hitRadius: 68,
   },
@@ -129,6 +161,22 @@ export const SCENE_PALETTE: PaletteItemDef[] = [
     nameEn: 'Signboard',
     defaultScale: 1.0,
     hitRadius: 60,
+  },
+  {
+    kind: 'signboard-left',
+    category: 'objects',
+    nameMs: 'Papan Tanda Kiri',
+    nameEn: 'Left Signboard',
+    defaultScale: 1.0,
+    hitRadius: 64,
+  },
+  {
+    kind: 'signboard-right',
+    category: 'objects',
+    nameMs: 'Papan Tanda Kanan',
+    nameEn: 'Right Signboard',
+    defaultScale: 1.0,
+    hitRadius: 64,
   },
 
   // 3D Navigation Arrows & Puck
@@ -756,6 +804,94 @@ export function drawSceneItemShape(
       break;
     }
 
+    case 'door-left':
+    case 'door-right': {
+      // 3D Angled Side-Wall Door (Left Wall faces right into corridor; Right Wall faces left into corridor)
+      const isLeftWall = item.kind === 'door-left';
+      const dir = isLeftWall ? 1 : -1;
+
+      drawGroundShadow(ctx, dir * 10, 42, 48, 16, 0.25);
+
+      ctx.save();
+      ctx.scale(dir, 1);
+
+      // 3D Side Wall Backing Slab (extruded thickness)
+      ctx.fillStyle = '#334155';
+      ctx.beginPath();
+      ctx.moveTo(-42, -56);
+      ctx.lineTo(-28, -62);
+      ctx.lineTo(26, -34);
+      ctx.lineTo(26, 48);
+      ctx.lineTo(12, 54);
+      ctx.lineTo(-42, 26);
+      ctx.closePath();
+      ctx.fill();
+
+      // Main Angled Wall Face
+      const wallGrad = ctx.createLinearGradient(-42, -56, 12, 54);
+      wallGrad.addColorStop(0, '#64748B');
+      wallGrad.addColorStop(1, '#1E293B');
+      ctx.fillStyle = wallGrad;
+      ctx.beginPath();
+      ctx.moveTo(-42, -56);
+      ctx.lineTo(12, -28);
+      ctx.lineTo(12, 54);
+      ctx.lineTo(-42, 26);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#0F172A';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      // Bright Cyan Interior Doorway Opening
+      const openGrad = ctx.createLinearGradient(-32, -40, 2, 42);
+      openGrad.addColorStop(0, '#BAE6FD');
+      openGrad.addColorStop(1, '#38BDF8');
+      ctx.fillStyle = openGrad;
+      ctx.beginPath();
+      ctx.moveTo(-32, -40);
+      ctx.lineTo(2, -22);
+      ctx.lineTo(2, 46);
+      ctx.lineTo(-32, 28);
+      ctx.closePath();
+      ctx.fill();
+
+      // Warm Wood Door Leaf Swinging Out Into Corridor
+      const leafGrad = ctx.createLinearGradient(-32, -40, 24, 34);
+      leafGrad.addColorStop(0, '#F59E0B');
+      leafGrad.addColorStop(0.55, '#D97706');
+      leafGrad.addColorStop(1, '#92400E');
+      ctx.fillStyle = leafGrad;
+      ctx.beginPath();
+      ctx.moveTo(-32, -40);
+      ctx.lineTo(22, -28);
+      ctx.lineTo(22, 42);
+      ctx.lineTo(-32, 28);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#451A03';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Shiny Brass Door Knob
+      ctx.fillStyle = '#FEF08A';
+      ctx.beginPath();
+      ctx.arc(10, 6, 4.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Directional doorway entry arrow on threshold
+      ctx.fillStyle = '#0284C7';
+      ctx.beginPath();
+      ctx.moveTo(42, 20);
+      ctx.lineTo(28, 12);
+      ctx.lineTo(28, 28);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
+      break;
+    }
+
     case 'door-double': {
       // Ground shadow
       drawGroundShadow(ctx, 4, 40, 82, 20, 0.25);
@@ -870,6 +1006,116 @@ export function drawSceneItemShape(
       ctx.beginPath();
       ctx.arc(44.5, 2, 2, 0, Math.PI * 2);
       ctx.fill();
+      break;
+    }
+
+    case 'lift-left':
+    case 'lift-right': {
+      // 3D Angled Side-Wall Brushed-Steel Elevator Bay (Left or Right Corridor Wall)
+      const isLeftWall = item.kind === 'lift-left';
+      const dir = isLeftWall ? 1 : -1;
+
+      drawGroundShadow(ctx, dir * 10, 52, 58, 18, 0.26);
+
+      ctx.save();
+      ctx.scale(dir, 1);
+
+      // 3D Extruded Steel Shaft Housing Side + Roof
+      ctx.fillStyle = '#64748B';
+      ctx.beginPath();
+      ctx.moveTo(-48, -62);
+      ctx.lineTo(-28, -72);
+      ctx.lineTo(42, -36);
+      ctx.lineTo(42, 52);
+      ctx.lineTo(22, 62);
+      ctx.lineTo(-48, 26);
+      ctx.closePath();
+      ctx.fill();
+
+      // Main Skewed Front Brushed-Steel Frame
+      const housingGrad = ctx.createLinearGradient(-48, -62, 22, 62);
+      housingGrad.addColorStop(0, '#F1F5F9');
+      housingGrad.addColorStop(0.5, '#CBD5E1');
+      housingGrad.addColorStop(1, '#94A3B8');
+      ctx.fillStyle = housingGrad;
+      ctx.beginPath();
+      ctx.moveTo(-48, -62);
+      ctx.lineTo(22, -26);
+      ctx.lineTo(22, 62);
+      ctx.lineTo(-48, 26);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      // Skewed Cobalt Elevator Header Bar
+      ctx.fillStyle = '#0F4C81';
+      ctx.beginPath();
+      ctx.moveTo(-42, -52);
+      ctx.lineTo(16, -22);
+      ctx.lineTo(16, -4);
+      ctx.lineTo(-42, -34);
+      ctx.closePath();
+      ctx.fill();
+
+      // Twin Brushed-Metal Sliding Doors
+      const doorGrad = ctx.createLinearGradient(-38, -26, 12, 52);
+      doorGrad.addColorStop(0, '#FFFFFF');
+      doorGrad.addColorStop(0.5, '#94A3B8');
+      doorGrad.addColorStop(1, '#E2E8F0');
+      ctx.fillStyle = doorGrad;
+      ctx.beginPath();
+      ctx.moveTo(-38, -26);
+      ctx.lineTo(12, 0);
+      ctx.lineTo(12, 54);
+      ctx.lineTo(-38, 28);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Sliding Center Seam
+      ctx.strokeStyle = '#1E293B';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(-13, -13);
+      ctx.lineTo(-13, 41);
+      ctx.stroke();
+
+      // Glowing Call Button Panel
+      ctx.fillStyle = '#0F172A';
+      ctx.beginPath();
+      ctx.moveTo(15, 10);
+      ctx.lineTo(20, 12.5);
+      ctx.lineTo(20, 29);
+      ctx.lineTo(15, 26.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#34D399';
+      ctx.beginPath();
+      ctx.arc(17.5, 18, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+
+      // Un-mirrored crisp LIFT badge floating cleanly over the header
+      ctx.fillStyle = '#34D399';
+      ctx.font = '800 13px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(
+        lang === 'en'
+          ? isLeftWall
+            ? 'LIFT ◀'
+            : '▶ LIFT'
+          : isLeftWall
+          ? 'LIF ◀'
+          : '▶ LIF',
+        dir * -12,
+        -28
+      );
       break;
     }
 
@@ -1055,6 +1301,72 @@ export function drawSceneItemShape(
       ctx.lineTo(24, -5);
       ctx.closePath();
       ctx.fill();
+      break;
+    }
+
+    case 'signboard-left':
+    case 'signboard-right': {
+      // 3D Directional Arrow Wayfinding Signpost (Pointing Left or Right)
+      const isLeft = item.kind === 'signboard-left';
+      const dir = isLeft ? -1 : 1;
+
+      drawGroundShadow(ctx, 4, 52, 42, 13, 0.25);
+
+      // Sturdy Metallic Cylindrical Center Post
+      const postGrad = ctx.createLinearGradient(-7, 0, 7, 0);
+      postGrad.addColorStop(0, '#94A3B8');
+      postGrad.addColorStop(0.4, '#F1F5F9');
+      postGrad.addColorStop(1, '#334155');
+      ctx.fillStyle = postGrad;
+      drawRoundRectPath(ctx, -6, -50, 12, 100, 4);
+      ctx.fill();
+
+      ctx.save();
+      ctx.scale(dir, 1);
+
+      // 3D Extruded Depth Shadow of Arrow Sign Blade
+      ctx.fillStyle = '#082F49';
+      ctx.beginPath();
+      ctx.moveTo(-48, -36);
+      ctx.lineTo(36, -36);
+      ctx.lineTo(66, -10);
+      ctx.lineTo(36, 16);
+      ctx.lineTo(-48, 16);
+      ctx.closePath();
+      ctx.fill();
+
+      // Main Glossy Cobalt-Sky Arrow Sign Blade
+      const bladeGrad = ctx.createLinearGradient(-48, -42, 64, 10);
+      bladeGrad.addColorStop(0, '#0284C7');
+      bladeGrad.addColorStop(0.55, '#2563EB');
+      bladeGrad.addColorStop(1, '#1D4ED8');
+      ctx.fillStyle = bladeGrad;
+      ctx.beginPath();
+      ctx.moveTo(-48, -42);
+      ctx.lineTo(36, -42);
+      ctx.lineTo(66, -16);
+      ctx.lineTo(36, 10);
+      ctx.lineTo(-48, 10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2.8;
+      ctx.stroke();
+
+      // Crisp White Wayfinding Chevron Inside Arrow Blade
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.moveTo(46, -16);
+      ctx.lineTo(26, -29);
+      ctx.lineTo(26, -21);
+      ctx.lineTo(-28, -21);
+      ctx.lineTo(-28, -11);
+      ctx.lineTo(26, -11);
+      ctx.lineTo(26, -3);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
       break;
     }
 
@@ -1351,58 +1663,158 @@ export function drawSceneItemShape(
   }
 }
 
-function drawNavMapBackdrop(ctx: CanvasRenderingContext2D, tilt3D: boolean, showGrid: boolean) {
+export interface CanvasSceneTransform {
+  fitScale: number;
+  offsetX: number;
+  offsetY: number;
+  displayWidth: number;
+  displayHeight: number;
+}
+
+export interface CanvasCameraView {
+  zoom?: number;
+  panX?: number;
+  panY?: number;
+}
+
+/**
+ * Computes the uniform scale + centered offset mapping logical (0..1000, 0..750)
+ * onto any viewport canvas size without stretching or clipping the 3D scene.
+ */
+export function getCanvasSceneTransform(
+  displayWidth: number,
+  displayHeight: number,
+  fillContainer = true,
+  camera?: CanvasCameraView
+): CanvasSceneTransform {
+  const safeW = Math.max(1, displayWidth);
+  const safeH = Math.max(1, displayHeight);
+  const zoom = Math.max(0.45, Math.min(3.0, camera?.zoom ?? 1));
+  const panX = camera?.panX ?? 0;
+  const panY = camera?.panY ?? 0;
+
+  if (!fillContainer) {
+    const baseFit = safeW / SCENE_WIDTH;
+    const fitScale = baseFit * zoom;
+    const targetH = Math.round((safeW * SCENE_HEIGHT) / SCENE_WIDTH);
+    return {
+      fitScale,
+      offsetX: (safeW - SCENE_WIDTH * fitScale) / 2 + panX,
+      offsetY: (targetH - SCENE_HEIGHT * fitScale) / 2 + panY,
+      displayWidth: safeW,
+      displayHeight: targetH,
+    };
+  }
+
+  // Uniform fit with gentle zoom boost on narrow portrait screens so 3D roads feel big & bold
+  const scaleX = safeW / SCENE_WIDTH;
+  const scaleY = safeH / SCENE_HEIGHT;
+  const baseFit = Math.min(scaleX, scaleY);
+  const aspect = safeW / safeH;
+  const baseScale = aspect < 0.85 ? baseFit * 1.18 : baseFit * 1.02;
+  const fitScale = baseScale * zoom;
+
+  const offsetX = (safeW - SCENE_WIDTH * fitScale) / 2 + panX;
+  const offsetY = (safeH - SCENE_HEIGHT * fitScale) / 2 + panY;
+
+  return {
+    fitScale,
+    offsetX,
+    offsetY,
+    displayWidth: safeW,
+    displayHeight: safeH,
+  };
+}
+
+/**
+ * Maps a DOM PointerEvent's (clientX, clientY) back to logical scene coordinates (0..1000, 0..750).
+ */
+export function clientToSceneCoords(
+  canvas: HTMLCanvasElement,
+  clientX: number,
+  clientY: number,
+  tilt3D: boolean,
+  fillContainer = true,
+  camera?: CanvasCameraView
+): { x: number; y: number } {
+  const rect = canvas.getBoundingClientRect();
+  const tf = getCanvasSceneTransform(rect.width, rect.height, fillContainer, camera);
+  const sx = (clientX - rect.left - tf.offsetX) / tf.fitScale;
+  const sy = (clientY - rect.top - tf.offsetY) / tf.fitScale;
+
   if (tilt3D) {
-    // Sky-to-map horizon atmospheric gradient (Apple Maps / Google Maps 3D navigation feel)
-    const sky = ctx.createLinearGradient(0, 0, 0, HORIZON_Y + 46);
-    sky.addColorStop(0, '#CBE2F6');
-    sky.addColorStop(0.58, '#E4F0FA');
+    return unprojectNav3D(sx, sy);
+  }
+
+  return {
+    x: Math.max(20, Math.min(SCENE_WIDTH - 20, Math.round(sx))),
+    y: Math.max(20, Math.min(SCENE_HEIGHT - 20, Math.round(sy))),
+  };
+}
+
+function drawNavMapBackdrop(
+  ctx: CanvasRenderingContext2D,
+  tilt3D: boolean,
+  showGrid: boolean,
+  bounds: { minX: number; minY: number; maxX: number; maxY: number }
+) {
+  const fullW = bounds.maxX - bounds.minX;
+  const fullH = bounds.maxY - bounds.minY;
+
+  if (tilt3D) {
+    // Full-bleed sky-to-map horizon atmospheric gradient extending past all viewport edges
+    const skyTop = Math.min(0, bounds.minY);
+    const skyBot = HORIZON_Y + 56;
+    const sky = ctx.createLinearGradient(0, skyTop, 0, skyBot);
+    sky.addColorStop(0, '#BAE0FA');
+    sky.addColorStop(0.55, '#DCF0FD');
     sky.addColorStop(1, '#E8EFF5');
     ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, SCENE_WIDTH, HORIZON_Y + 46);
+    ctx.fillRect(bounds.minX, skyTop, fullW, skyBot - skyTop);
 
-    // Light map ground terrain
-    const ground = ctx.createLinearGradient(0, HORIZON_Y, 0, SCENE_HEIGHT);
+    // Full-bleed sunlit map ground terrain
+    const groundBot = Math.max(SCENE_HEIGHT, bounds.maxY);
+    const ground = ctx.createLinearGradient(0, HORIZON_Y, 0, groundBot);
     ground.addColorStop(0, '#E8EFF5');
-    ground.addColorStop(0.3, '#EDF2F7');
-    ground.addColorStop(1, '#E2E9F0');
+    ground.addColorStop(0.32, '#EDF3F8');
+    ground.addColorStop(1, '#DFEAEE');
     ctx.fillStyle = ground;
-    ctx.fillRect(0, HORIZON_Y, SCENE_WIDTH, SCENE_HEIGHT - HORIZON_Y);
+    ctx.fillRect(bounds.minX, HORIZON_Y, fullW, groundBot - HORIZON_Y);
 
-    // Subtle soft park/building terrain footprints in background for spatial richness
-    ctx.fillStyle = 'rgba(16, 185, 129, 0.08)';
+    // Soft park & campus architectural terrain blocks flanking the main road corridor
+    ctx.fillStyle = 'rgba(16, 185, 129, 0.09)';
     ctx.beginPath();
-    ctx.moveTo(0, HORIZON_Y + 28);
-    ctx.lineTo(240, HORIZON_Y + 28);
-    ctx.lineTo(150, SCENE_HEIGHT);
-    ctx.lineTo(0, SCENE_HEIGHT);
+    ctx.moveTo(bounds.minX, HORIZON_Y + 26);
+    ctx.lineTo(255, HORIZON_Y + 26);
+    ctx.lineTo(145, groundBot);
+    ctx.lineTo(bounds.minX, groundBot);
     ctx.closePath();
     ctx.fill();
 
-    ctx.fillStyle = 'rgba(148, 163, 184, 0.12)';
+    ctx.fillStyle = 'rgba(14, 165, 233, 0.065)';
     ctx.beginPath();
-    ctx.moveTo(780, HORIZON_Y + 34);
-    ctx.lineTo(SCENE_WIDTH, HORIZON_Y + 34);
-    ctx.lineTo(SCENE_WIDTH, SCENE_HEIGHT);
-    ctx.lineTo(860, SCENE_HEIGHT);
+    ctx.moveTo(765, HORIZON_Y + 30);
+    ctx.lineTo(bounds.maxX, HORIZON_Y + 30);
+    ctx.lineTo(bounds.maxX, groundBot);
+    ctx.lineTo(865, groundBot);
     ctx.closePath();
     ctx.fill();
 
-    // Subtle 3D perspective navigation grid lines
+    // Extended 3D perspective navigation grid lines
     if (showGrid) {
-      ctx.strokeStyle = 'rgba(15, 76, 129, 0.075)';
+      ctx.strokeStyle = 'rgba(2, 132, 199, 0.08)';
       ctx.lineWidth = 1.2;
-      for (let gx = 100; gx < SCENE_WIDTH; gx += 100) {
+      for (let gx = -800; gx <= SCENE_WIDTH + 800; gx += 100) {
         const p0 = projectNav3D(gx, 0);
-        const p1 = projectNav3D(gx, SCENE_HEIGHT);
+        const p1 = projectNav3D(gx, SCENE_HEIGHT * 1.45);
         ctx.beginPath();
         ctx.moveTo(p0.sx, p0.sy);
         ctx.lineTo(p1.sx, p1.sy);
         ctx.stroke();
       }
-      for (let gy = 75; gy < SCENE_HEIGHT; gy += 75) {
-        const pL = projectNav3D(0, gy);
-        const pR = projectNav3D(SCENE_WIDTH, gy);
+      for (let gy = 75; gy <= SCENE_HEIGHT * 1.4; gy += 75) {
+        const pL = projectNav3D(-800, gy);
+        const pR = projectNav3D(SCENE_WIDTH + 800, gy);
         ctx.beginPath();
         ctx.moveTo(pL.sx, pL.sy);
         ctx.lineTo(pR.sx, pR.sy);
@@ -1410,27 +1822,29 @@ function drawNavMapBackdrop(ctx: CanvasRenderingContext2D, tilt3D: boolean, show
       }
     }
   } else {
-    // Crisp bright architectural 3D map canvas for Builder top-down editing
-    const bg = ctx.createLinearGradient(0, 0, 0, SCENE_HEIGHT);
-    bg.addColorStop(0, '#F1F5F9');
-    bg.addColorStop(1, '#E8EFF5');
+    // Crisp bright full-bleed architectural 2D/isometric map plane
+    const bg = ctx.createLinearGradient(0, bounds.minY, 0, bounds.maxY);
+    bg.addColorStop(0, '#F0F6FB');
+    bg.addColorStop(1, '#E4EEF6');
     ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, SCENE_WIDTH, SCENE_HEIGHT);
+    ctx.fillRect(bounds.minX, bounds.minY, fullW, fullH);
 
     if (showGrid) {
-      ctx.strokeStyle = 'rgba(15, 76, 129, 0.08)';
+      ctx.strokeStyle = 'rgba(2, 132, 199, 0.08)';
       ctx.lineWidth = 1;
       const step = 50;
-      for (let x = step; x < SCENE_WIDTH; x += step) {
+      const startX = Math.floor(bounds.minX / step) * step;
+      const startY = Math.floor(bounds.minY / step) * step;
+      for (let x = startX; x <= bounds.maxX; x += step) {
         ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, SCENE_HEIGHT);
+        ctx.moveTo(x, bounds.minY);
+        ctx.lineTo(x, bounds.maxY);
         ctx.stroke();
       }
-      for (let y = step; y < SCENE_HEIGHT; y += step) {
+      for (let y = startY; y <= bounds.maxY; y += step) {
         ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(SCENE_WIDTH, y);
+        ctx.moveTo(bounds.minX, y);
+        ctx.lineTo(bounds.maxX, y);
         ctx.stroke();
       }
     }
@@ -1447,9 +1861,186 @@ function isFlatRoadKind(kind: SceneItemKind): boolean {
   );
 }
 
+function drawLiveNavHeadingOverlay(
+  ctx: CanvasRenderingContext2D,
+  deltaDeg: number,
+  lang: Language
+) {
+  const absDelta = Math.abs(deltaDeg);
+  const isUTurn = absDelta >= 135;
+  const isOffCourse = absDelta > 28;
+  // Positive deltaDeg means target is clockwise (to user's right), so user is facing LEFT (-deltaDeg) relative to forward road!
+  const userFacingRad = (-deltaDeg * Math.PI) / 180;
+
+  const cx = SCENE_WIDTH / 2;
+  const cy = SCENE_HEIGHT - 135;
+
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  // Subtle target straight-ahead corridor guide chevron when off-course
+  if (isOffCourse) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(16, 185, 129, 0.72)';
+    ctx.lineWidth = 4;
+    ctx.setLineDash([8, 7]);
+    ctx.beginPath();
+    ctx.moveTo(0, -48);
+    ctx.lineTo(0, -138);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Forward target arrow tip (green "Correct Route")
+    ctx.fillStyle = '#10B981';
+    ctx.beginPath();
+    ctx.moveTo(0, -152);
+    ctx.lineTo(-14, -130);
+    ctx.lineTo(14, -130);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Live rotated user directional radar beam (points where phone is currently aimed!)
+  ctx.save();
+  ctx.rotate(userFacingRad);
+  const coneGrad = ctx.createRadialGradient(0, 0, 12, 0, -90, 125);
+  if (isUTurn) {
+    coneGrad.addColorStop(0, 'rgba(225, 29, 72, 0.62)');
+    coneGrad.addColorStop(1, 'rgba(225, 29, 72, 0)');
+  } else if (isOffCourse) {
+    coneGrad.addColorStop(0, 'rgba(245, 158, 11, 0.62)');
+    coneGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+  } else {
+    coneGrad.addColorStop(0, 'rgba(14, 165, 233, 0.56)');
+    coneGrad.addColorStop(1, 'rgba(14, 165, 233, 0)');
+  }
+  ctx.fillStyle = coneGrad;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.arc(0, 0, 125, -Math.PI / 2 - 0.44, -Math.PI / 2 + 0.44);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  // Curved Nav-App Correction Arc showing exact turn direction back to center road!
+  if (isOffCourse) {
+    const turnRight = deltaDeg > 0;
+    const arcR = 64;
+    const arcColor = isUTurn ? '#E11D48' : '#F59E0B';
+
+    ctx.save();
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 11;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    if (turnRight) {
+      ctx.arc(0, 0, arcR, -Math.PI * 0.85, -Math.PI * 0.25, false);
+    } else {
+      ctx.arc(0, 0, arcR, -Math.PI * 0.15, -Math.PI * 0.75, true);
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = arcColor;
+    ctx.lineWidth = 6.5;
+    ctx.beginPath();
+    if (turnRight) {
+      ctx.arc(0, 0, arcR, -Math.PI * 0.85, -Math.PI * 0.25, false);
+    } else {
+      ctx.arc(0, 0, arcR, -Math.PI * 0.15, -Math.PI * 0.75, true);
+    }
+    ctx.stroke();
+
+    // Bold arrowhead at the end of the correction arc
+    const tipAngle = turnRight ? -Math.PI * 0.22 : -Math.PI * 0.78;
+    const tx = Math.cos(tipAngle) * arcR;
+    const ty = Math.sin(tipAngle) * arcR;
+    ctx.translate(tx, ty);
+    ctx.rotate(tipAngle + (turnRight ? Math.PI / 2 : -Math.PI / 2));
+    ctx.fillStyle = arcColor;
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(0, -14);
+    ctx.lineTo(13, 10);
+    ctx.lineTo(-13, 10);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 3D Live Navigation Arrow Puck (Google Maps / Waze style)
+  drawGroundShadow(ctx, 0, 12, 34, 14, 0.28);
+
+  // Outer glowing pulse halo
+  ctx.fillStyle = isUTurn
+    ? 'rgba(225, 29, 72, 0.24)'
+    : isOffCourse
+    ? 'rgba(245, 158, 11, 0.26)'
+    : 'rgba(2, 132, 199, 0.22)';
+  ctx.beginPath();
+  ctx.arc(0, 0, 34, 0, Math.PI * 2);
+  ctx.fill();
+
+  // White 3D puck disc
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath();
+  ctx.arc(0, 0, 23, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = isUTurn ? '#E11D48' : isOffCourse ? '#D97706' : '#0284C7';
+  ctx.lineWidth = 3.5;
+  ctx.stroke();
+
+  // Rotated crisp navigation chevron inside the puck showing user's real-time phone aim
+  ctx.save();
+  ctx.rotate(userFacingRad);
+  ctx.fillStyle = isUTurn ? '#E11D48' : isOffCourse ? '#F59E0B' : '#0284C7';
+  ctx.beginPath();
+  ctx.moveTo(0, -15);
+  ctx.lineTo(11, 11);
+  ctx.lineTo(0, 5);
+  ctx.lineTo(-11, 11);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  // Compact on-canvas floating status callout pill below puck when off-course
+  if (isOffCourse) {
+    const label = isUTurn
+      ? lang === 'ms'
+        ? '↺ PUSING BALIK 180°'
+        : '↺ U-TURN 180°'
+      : deltaDeg > 0
+      ? lang === 'ms'
+        ? `↪ PUSING KANAN ${Math.round(absDelta)}°`
+        : `↪ TURN RIGHT ${Math.round(absDelta)}°`
+      : lang === 'ms'
+      ? `↩ PUSING KIRI ${Math.round(absDelta)}°`
+      : `↩ TURN LEFT ${Math.round(absDelta)}°`;
+
+    ctx.font = '800 15px "Plus Jakarta Sans", sans-serif';
+    const tw = ctx.measureText(label).width;
+    const bw = tw + 26;
+    ctx.fillStyle = isUTurn ? '#E11D48' : '#D97706';
+    drawRoundRectPath(ctx, -bw / 2, 34, bw, 30, 15);
+    ctx.fill();
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, 0, 49);
+  }
+
+  ctx.restore();
+}
+
 /**
  * Renders a complete node SceneItem[] JSON array onto an HTML5 <canvas>
- * in crisp 3D Navigation-App style (with optional 3D perspective tilted road plane).
+ * in crisp 3D Navigation-App style (with full-bleed edge-to-edge viewport fill).
  */
 export function renderSceneToCanvas(
   canvas: HTMLCanvasElement,
@@ -1461,6 +2052,11 @@ export function renderSceneToCanvas(
     nodeTitle?: string;
     tilt3D?: boolean;
     showQrOriginBadge?: boolean;
+    fillContainer?: boolean;
+    liveHeadingDelta?: number | null;
+    zoom?: number;
+    panX?: number;
+    panY?: number;
   }
 ) {
   const ctx = canvas.getContext('2d');
@@ -1470,6 +2066,13 @@ export function renderSceneToCanvas(
   const tilt3D = options?.tilt3D ?? false;
   const showGrid = options?.showGrid !== false;
   const showQrOriginBadge = options?.showQrOriginBadge ?? false;
+  const fillContainer = options?.fillContainer ?? false;
+  const liveHeadingDelta = options?.liveHeadingDelta;
+  const camera: CanvasCameraView = {
+    zoom: options?.zoom ?? 1,
+    panX: options?.panX ?? 0,
+    panY: options?.panY ?? 0,
+  };
 
   // Ensure a "You Are Here / QR Scan Point" marker always appears when highlighting QR origin
   const effectiveItems =
@@ -1488,11 +2091,15 @@ export function renderSceneToCanvas(
       : items;
 
   const dpr = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 2) : 1;
-  const displayWidth = canvas.clientWidth || 640;
-  const displayHeight = Math.round((displayWidth * SCENE_HEIGHT) / SCENE_WIDTH);
+  const rawW = canvas.clientWidth || 640;
+  const rawH = fillContainer
+    ? canvas.clientHeight || 480
+    : Math.round((rawW * SCENE_HEIGHT) / SCENE_WIDTH);
 
-  const targetW = Math.max(1, Math.round(displayWidth * dpr));
-  const targetH = Math.max(1, Math.round(displayHeight * dpr));
+  const tf = getCanvasSceneTransform(rawW, rawH, fillContainer, camera);
+
+  const targetW = Math.max(1, Math.round(tf.displayWidth * dpr));
+  const targetH = Math.max(1, Math.round(tf.displayHeight * dpr));
 
   if (canvas.width !== targetW || canvas.height !== targetH) {
     canvas.width = targetW;
@@ -1500,9 +2107,18 @@ export function renderSceneToCanvas(
   }
 
   ctx.save();
-  ctx.scale(targetW / SCENE_WIDTH, targetH / SCENE_HEIGHT);
+  ctx.scale(dpr, dpr);
+  ctx.translate(tf.offsetX, tf.offsetY);
+  ctx.scale(tf.fitScale, tf.fitScale);
 
-  drawNavMapBackdrop(ctx, tilt3D, showGrid);
+  const visibleBounds = {
+    minX: -tf.offsetX / tf.fitScale - 20,
+    minY: -tf.offsetY / tf.fitScale - 20,
+    maxX: (tf.displayWidth - tf.offsetX) / tf.fitScale + 20,
+    maxY: (tf.displayHeight - tf.offsetY) / tf.fitScale + 20,
+  };
+
+  drawNavMapBackdrop(ctx, tilt3D, showGrid, visibleBounds);
 
   const flatRoads = effectiveItems.filter((i) => isFlatRoadKind(i.kind));
   const uprightItems = effectiveItems.filter((i) => !isFlatRoadKind(i.kind));
@@ -1593,12 +2209,17 @@ export function renderSceneToCanvas(
       ctx.restore();
     }
 
-    // Soft atmospheric horizon mist blend at very top edge
+    // Soft atmospheric horizon mist blend across the full visible width
     const mist = ctx.createLinearGradient(0, HORIZON_Y - 12, 0, HORIZON_Y + 42);
-    mist.addColorStop(0, 'rgba(228, 240, 250, 0.85)');
-    mist.addColorStop(1, 'rgba(228, 240, 250, 0)');
+    mist.addColorStop(0, 'rgba(220, 240, 253, 0.85)');
+    mist.addColorStop(1, 'rgba(220, 240, 253, 0)');
     ctx.fillStyle = mist;
-    ctx.fillRect(0, HORIZON_Y - 12, SCENE_WIDTH, 54);
+    ctx.fillRect(
+      visibleBounds.minX,
+      HORIZON_Y - 12,
+      visibleBounds.maxX - visibleBounds.minX,
+      54
+    );
   } else {
     // 2D / Isometric Plan View (all icons & roads still fully 3D extruded!)
     const drawAll = [...flatRoads, ...sortedUpright];
@@ -1622,10 +2243,15 @@ export function renderSceneToCanvas(
     }
   }
 
+  // Live 3D Nav-App Heading Puck + Off-Course Correction Arc during active walking
+  if (typeof liveHeadingDelta === 'number') {
+    drawLiveNavHeadingOverlay(ctx, liveHeadingDelta, lang);
+  }
+
   // Empty canvas hint
   if (items.length === 0) {
-    ctx.fillStyle = '#64748B';
-    ctx.font = '600 25px "Plus Jakarta Sans", sans-serif';
+    ctx.fillStyle = '#475569';
+    ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     const emptyText =
