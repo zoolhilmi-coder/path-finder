@@ -23,30 +23,30 @@
   }
 }
 
-/* Modern sunlit mobility web backdrop */
+/* Modern warm architectural indoor backdrop */
 .nav-ambient-bg {
-  background-color: #f4f8fc;
+  background-color: #f3f1ec;
   background-image:
-    radial-gradient(circle at 12% 0%, rgba(14, 165, 233, 0.14), transparent 36%),
-    radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.11), transparent 34%),
-    radial-gradient(circle at 50% 100%, rgba(59, 130, 246, 0.08), transparent 45%);
+    radial-gradient(circle at 12% 0%, rgba(13, 148, 136, 0.12), transparent 38%),
+    radial-gradient(circle at 88% 8%, rgba(249, 115, 22, 0.08), transparent 34%),
+    radial-gradient(circle at 50% 100%, rgba(15, 118, 110, 0.08), transparent 45%);
 }
 
 /* Subtle architectural drafting grid backdrop */
 .drafting-grid {
   background-image:
-    linear-gradient(to right, rgba(2, 132, 199, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(2, 132, 199, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(15, 118, 110, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 118, 110, 0.06) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-/* Modern vibrant range slider for compass simulation & bearing tuning */
+/* Modern range slider for compass simulation & bearing tuning */
 input[type="range"].compass-slider {
   -webkit-appearance: none;
   appearance: none;
   height: 8px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #bae6fd 0%, #93c5fd 50%, #a7f3d0 100%);
+  background: linear-gradient(90deg, #ccfbf1 0%, #99f6e4 55%, #fed7aa 100%);
   outline: none;
 }
 
@@ -56,9 +56,9 @@ input[type="range"].compass-slider::-webkit-slider-thumb {
   width: 26px;
   height: 26px;
   border-radius: 9999px;
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
   border: 3px solid #ffffff;
-  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.38);
+  box-shadow: 0 3px 10px rgba(15, 118, 110, 0.36);
   cursor: pointer;
 }
 
@@ -66,9 +66,9 @@ input[type="range"].compass-slider::-moz-range-thumb {
   width: 26px;
   height: 26px;
   border-radius: 9999px;
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
   border: 3px solid #ffffff;
-  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.38);
+  box-shadow: 0 3px 10px rgba(15, 118, 110, 0.36);
   cursor: pointer;
 }
 

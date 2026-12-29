@@ -312,10 +312,10 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
             <button
               type="button"
               onClick={() => setNodeDrawerOpen((prev) => !prev)}
-              className={`min-h-[42px] px-3.5 rounded-2xl border shadow-lg shadow-sky-900/10 backdrop-blur-xl text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all ${
+              className={`min-h-[42px] px-3.5 rounded-2xl border shadow-lg shadow-stone-900/10 backdrop-blur-xl text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all ${
                 nodeDrawerOpen
-                  ? 'bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white border-transparent'
-                  : 'bg-white/92 text-slate-900 border-sky-100 hover:bg-white'
+                  ? 'bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white border-transparent'
+                  : 'bg-white/92 text-slate-900 border-stone-200/90 hover:bg-white'
               }`}
             >
               <PanelLeft className="w-4 h-4 shrink-0" />
@@ -329,7 +329,7 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
           <div
             role="tablist"
             aria-label={t.builderPageTitle}
-            className="inline-flex items-center gap-1 p-1 rounded-2xl bg-white/92 backdrop-blur-xl border border-sky-100 shadow-lg shadow-sky-900/10"
+            className="inline-flex items-center gap-1 p-1 rounded-2xl bg-white/92 backdrop-blur-xl border border-stone-200/90 shadow-lg shadow-stone-900/10"
           >
             {(
               [
@@ -350,7 +350,7 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                   onClick={() => setActiveTab(tab.id)}
                   className={`min-h-[34px] px-3 py-1 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white shadow-xs'
+                      ? 'bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -389,8 +389,8 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
       {/* FLOATING LEFT NODE INSPECTOR & LIST DRAWER (ON CANVAS TAB)           */}
       {/* ==================================================================== */}
       {isCanvasTab && nodeDrawerOpen && (
-        <aside className="fixed top-28 bottom-28 left-3 z-30 w-[calc(100vw-24px)] max-w-sm rounded-3xl bg-white/95 backdrop-blur-xl border border-sky-100 shadow-2xl shadow-sky-900/15 flex flex-col overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2">
+        <aside className="fixed top-28 bottom-28 left-3 z-30 w-[calc(100vw-24px)] max-w-sm rounded-3xl bg-white/95 backdrop-blur-xl border border-stone-200/90 shadow-2xl shadow-stone-900/15 flex flex-col overflow-hidden">
+          <div className="px-4 py-3 border-b border-stone-100 flex items-center justify-between gap-2">
             <h2 className="font-display text-sm font-extrabold text-slate-900 truncate">
               {editingNodeId ? t.editNodeHeading(editingNodeId) : t.addNodeHeading}
             </h2>
@@ -398,7 +398,7 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
               <button
                 type="button"
                 onClick={resetNodeForm}
-                className="min-h-[32px] px-2.5 rounded-lg bg-sky-50 text-[#0284C7] text-[11px] font-bold hover:bg-sky-100 flex items-center gap-1 whitespace-nowrap"
+                className="min-h-[32px] px-2.5 rounded-lg bg-teal-50 text-[#0F766E] text-[11px] font-bold hover:bg-teal-100 flex items-center gap-1 whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5" />
                 {lang === 'en' ? 'New' : 'Baru'}
@@ -427,7 +427,7 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                   value={nodeName}
                   onChange={(e) => setNodeName(e.target.value)}
                   placeholder={t.nodeNamePlaceholder}
-                  className="w-full min-h-[42px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                  className="w-full min-h-[42px] rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                 />
               </div>
 
@@ -439,7 +439,7 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                   id="node-type"
                   value={nodeType}
                   onChange={(e) => setNodeType(e.target.value as NodeType)}
-                  className="w-full min-h-[42px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                  className="w-full min-h-[42px] rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm font-medium text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                 >
                   <option value="start">{t.nodeTypeStartOpt}</option>
                   <option value="junction">{t.nodeTypeJunctionOpt}</option>
@@ -456,7 +456,7 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                   <button
                     type="button"
                     onClick={handleCaptureCompassForNode}
-                    className="min-h-[30px] px-2.5 rounded-lg bg-slate-900 text-white text-[11px] font-bold hover:bg-slate-800 flex items-center gap-1 whitespace-nowrap"
+                    className="min-h-[30px] px-2.5 rounded-lg bg-stone-900 text-white text-[11px] font-bold hover:bg-stone-800 flex items-center gap-1 whitespace-nowrap"
                   >
                     <Compass className="w-3 h-3 shrink-0" />
                     {formatDegrees(compass.heading)}
@@ -472,7 +472,7 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                     onChange={(e) => setNodeBearing(Number(e.target.value))}
                     className="compass-slider flex-1"
                   />
-                  <span className="font-mono text-xs font-bold text-[#0284C7] tabular-nums w-24 text-right">
+                  <span className="font-mono text-xs font-bold text-[#0F766E] tabular-nums w-24 text-right">
                     {formatDegrees(nodeBearing)} {formatBearingCardinal(nodeBearing, lang)}
                   </span>
                 </div>
@@ -488,13 +488,13 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                   value={nodeNote}
                   onChange={(e) => setNodeNote(e.target.value)}
                   placeholder={t.nodeNotePlaceholder}
-                  className="w-full min-h-[42px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                  className="w-full min-h-[42px] rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full min-h-[44px] rounded-xl bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white font-display font-bold text-xs sm:text-sm hover:brightness-105 active:scale-[0.99] shadow-md shadow-sky-500/20 flex items-center justify-center gap-1.5"
+                className="w-full min-h-[44px] rounded-xl bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white font-display font-bold text-xs sm:text-sm hover:brightness-105 active:scale-[0.99] shadow-md shadow-teal-900/20 flex items-center justify-center gap-1.5"
               >
                 <Check className="w-4 h-4 shrink-0" />
                 {editingNodeId ? t.saveNodeChangesBtn : t.saveNodeNewBtn}
@@ -502,11 +502,11 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
             </form>
 
             {/* Saved Nodes Inventory List */}
-            <div className="pt-3 border-t border-slate-100 space-y-2">
+            <div className="pt-3 border-t border-stone-100 space-y-2">
               <p className="text-xs font-extrabold text-slate-700">
                 {t.nodeListTitle(graph.nodes.length)}
               </p>
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-stone-100">
                 {graph.nodes.map((rawNode) => {
                   const displayNode = localizeNode(rawNode, lang);
                   const isEditing = editingNodeId === rawNode.id;
@@ -514,7 +514,7 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                     <div
                       key={rawNode.id}
                       className={`py-2 flex items-center justify-between gap-2 ${
-                        isEditing ? 'bg-sky-50/90 -mx-2 px-2 rounded-xl' : ''
+                        isEditing ? 'bg-teal-50/90 -mx-2 px-2 rounded-xl' : ''
                       }`}
                     >
                       <button
@@ -568,13 +568,13 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
       {/* ==================================================================== */}
       {!isCanvasTab && (
         <div className="fixed inset-x-3 top-28 bottom-3 z-20 flex justify-center pointer-events-none">
-          <div className="pointer-events-auto w-full max-w-6xl h-full rounded-3xl bg-white/94 backdrop-blur-xl border border-sky-100 shadow-2xl shadow-sky-900/15 overflow-y-auto p-4 sm:p-6">
+          <div className="pointer-events-auto w-full max-w-6xl h-full rounded-3xl bg-white/94 backdrop-blur-xl border border-stone-200/90 shadow-2xl shadow-stone-900/15 overflow-y-auto p-4 sm:p-6">
             {/* TAB 2: CONNECT NODES */}
             {activeTab === 'edges' && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 <form
                   onSubmit={handleSaveEdge}
-                  className="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-5 space-y-4"
+                  className="lg:col-span-6 bg-white border border-stone-200 rounded-2xl p-5 space-y-4"
                 >
                   <div>
                     <h2 className="font-display text-lg font-bold text-slate-900">
@@ -592,7 +592,7 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                         id="edge-from"
                         value={edgeFrom}
                         onChange={(e) => setEdgeFrom(e.target.value)}
-                        className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                        className="w-full min-h-[44px] rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                       >
                         {graph.nodes.map((n) => (
                           <option key={n.id} value={n.id}>
@@ -610,7 +610,7 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                         id="edge-to"
                         value={edgeTo}
                         onChange={(e) => setEdgeTo(e.target.value)}
-                        className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                        className="w-full min-h-[44px] rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                       >
                         {graph.nodes.map((n) => (
                           <option key={n.id} value={n.id}>
@@ -622,10 +622,10 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                   </div>
 
                   {/* Walk-to-Measure Device Sensor Step Counter */}
-                  <div className="rounded-2xl border border-sky-200 bg-sky-50/70 p-3.5 space-y-2.5">
+                  <div className="rounded-2xl border border-teal-200 bg-teal-50/70 p-3.5 space-y-2.5">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <p className="text-xs font-bold text-[#0284C7] flex items-center gap-1.5">
+                        <p className="text-xs font-bold text-[#0F766E] flex items-center gap-1.5">
                           <Footprints className="w-4 h-4 shrink-0" />
                           {t.builderWalkMeasureTitle}
                         </p>
@@ -645,8 +645,8 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                         }
                         className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
                           walkCounter.isTracking
-                            ? 'bg-slate-900 text-white hover:bg-slate-800'
-                            : 'bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white'
+                            ? 'bg-stone-900 text-white hover:bg-stone-800'
+                            : 'bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white'
                         }`}
                       >
                         {walkCounter.isTracking ? (
@@ -697,7 +697,7 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                         max={2000}
                         value={edgeMeters}
                         onChange={(e) => handleMetersChange(Number(e.target.value))}
-                        className="w-full min-h-[44px] rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                        className="w-full min-h-[44px] rounded-xl border border-stone-300 px-3 py-2 text-sm font-mono tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                       />
                     </div>
                     <div>
@@ -711,7 +711,7 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                         max={3000}
                         value={edgeSteps}
                         onChange={(e) => setEdgeSteps(Math.max(1, Number(e.target.value) || 1))}
-                        className="w-full min-h-[44px] rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                        className="w-full min-h-[44px] rounded-xl border border-stone-300 px-3 py-2 text-sm font-mono tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                       />
                     </div>
                   </div>
@@ -732,8 +732,8 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                             onClick={() => setEdgeInstruction(pair.ms)}
                             className={`min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors whitespace-nowrap ${
                               isActive
-                                ? 'bg-[#0284C7] text-white border-[#0284C7]'
-                                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                                ? 'bg-[#0F766E] text-white border-[#0F766E]'
+                                : 'bg-stone-50 text-slate-700 border-stone-200 hover:bg-stone-100'
                             }`}
                           >
                             {pair[lang]}
@@ -748,7 +748,7 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                       value={translateInstruction(edgeInstruction, lang)}
                       onChange={(e) => setEdgeInstruction(e.target.value)}
                       placeholder={t.customInstructionPlaceholder}
-                      className="w-full min-h-[42px] rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                      className="w-full min-h-[42px] rounded-xl border border-stone-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                     />
                   </div>
 
@@ -760,7 +760,7 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                       <button
                         type="button"
                         onClick={() => setEdgeBearing(compass.heading)}
-                        className="min-h-[34px] px-2.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 flex items-center gap-1 whitespace-nowrap"
+                        className="min-h-[34px] px-2.5 rounded-lg bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 flex items-center gap-1 whitespace-nowrap"
                       >
                         <Compass className="w-3.5 h-3.5 shrink-0" />
                         {t.useCompassBtn(formatDegrees(compass.heading))}
@@ -776,7 +776,7 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                         onChange={(e) => setEdgeBearing(Number(e.target.value))}
                         className="compass-slider flex-1"
                       />
-                      <span className="font-mono text-xs font-bold text-[#0284C7] tabular-nums w-28 text-right">
+                      <span className="font-mono text-xs font-bold text-[#0F766E] tabular-nums w-28 text-right">
                         {formatDegrees(edgeBearing)} {formatBearingCardinal(edgeBearing, lang)}
                       </span>
                     </div>
@@ -792,20 +792,20 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                       value={edgeNote}
                       onChange={(e) => setEdgeNote(e.target.value)}
                       placeholder={t.edgeNotePlaceholder}
-                      className="w-full min-h-[42px] rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                      className="w-full min-h-[42px] rounded-xl border border-stone-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                     />
                   </div>
 
-                  <label className="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+                  <label className="flex items-start gap-3 p-3.5 rounded-xl border border-stone-200 bg-stone-50 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={bidirectional}
                       onChange={(e) => setBidirectional(e.target.checked)}
-                      className="mt-1 w-4 h-4 accent-[#0284C7] rounded"
+                      className="mt-1 w-4 h-4 accent-[#0F766E] rounded"
                     />
                     <div className="text-xs">
                       <span className="font-bold text-slate-900 flex items-center gap-1.5">
-                        <ArrowLeftRight className="w-3.5 h-3.5 text-[#0284C7]" />
+                        <ArrowLeftRight className="w-3.5 h-3.5 text-[#0F766E]" />
                         {t.bidirectionalTitle}
                       </span>
                       <p className="text-slate-600 mt-0.5 tabular-nums">
@@ -819,7 +819,7 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
 
                   <button
                     type="submit"
-                    className="w-full min-h-[48px] rounded-xl bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white font-display font-bold text-sm hover:brightness-105 flex items-center justify-center gap-2"
+                    className="w-full min-h-[48px] rounded-xl bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white font-display font-bold text-sm hover:brightness-105 flex items-center justify-center gap-2"
                   >
                     <GitBranch className="w-4 h-4 shrink-0" />
                     {t.saveEdgeBtn}
@@ -884,11 +884,11 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                         value={mapNameInput}
                         onChange={(e) => setMapNameInput(e.target.value)}
                         placeholder={t.mapNamePlaceholder}
-                        className="flex-1 min-h-[44px] rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                        className="flex-1 min-h-[44px] rounded-xl border border-stone-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                       />
                       <button
                         type="submit"
-                        className="min-h-[44px] px-4 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold hover:bg-slate-800 whitespace-nowrap shrink-0"
+                        className="min-h-[44px] px-4 rounded-xl bg-stone-900 text-white text-xs sm:text-sm font-bold hover:bg-stone-800 whitespace-nowrap shrink-0"
                       >
                         {t.saveMapNameBtn}
                       </button>
@@ -904,7 +904,7 @@ export function BuilderMode({ store, onTestVisitorStart }: BuilderModeProps) {
                     <button
                       type="button"
                       onClick={handleExportJson}
-                      className="min-h-[46px] px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 whitespace-nowrap"
+                      className="min-h-[46px] px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 whitespace-nowrap"
                     >
                       <Download className="w-4 h-4 shrink-0" />
                       {t.exportJsonBtn}

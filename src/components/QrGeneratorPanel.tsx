@@ -87,11 +87,11 @@ export function QrGeneratorPanel({ nodes, onTestVisitorStart }: QrGeneratorPanel
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.strokeStyle = '#0F4C81';
+      ctx.strokeStyle = '#0F766E';
       ctx.lineWidth = 10;
       ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
 
-      ctx.fillStyle = '#0F4C81';
+      ctx.fillStyle = '#0F766E';
       ctx.fillRect(28, 28, canvas.width - 56, 132);
 
       ctx.fillStyle = '#FFFFFF';
@@ -99,7 +99,7 @@ export function QrGeneratorPanel({ nodes, onTestVisitorStart }: QrGeneratorPanel
       ctx.textAlign = 'center';
       ctx.fillText('PathFinder', canvas.width / 2, 92);
 
-      ctx.fillStyle = '#DBEAFE';
+      ctx.fillStyle = '#CCFBF1';
       ctx.font = '500 20px "DM Sans", sans-serif';
       ctx.fillText(t.qrPosterSubtitle, canvas.width / 2, 130);
 
@@ -148,7 +148,7 @@ export function QrGeneratorPanel({ nodes, onTestVisitorStart }: QrGeneratorPanel
           id="qr-node-select"
           value={selectedNodeId}
           onChange={(e) => setSelectedNodeId(e.target.value)}
-          className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F4C81]"
+          className="w-full min-h-[48px] rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
         >
           {qrEligibleNodes.map((n) => (
             <option key={n.id} value={n.id}>
@@ -160,8 +160,8 @@ export function QrGeneratorPanel({ nodes, onTestVisitorStart }: QrGeneratorPanel
 
       {selectedNode && (
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center pt-2">
-          <div className="md:col-span-5 flex flex-col items-center p-5 rounded-2xl border-2 border-slate-900 bg-white text-center">
-            <p className="font-display text-xs font-bold tracking-wide text-[#0F4C81]">
+          <div className="md:col-span-5 flex flex-col items-center p-5 rounded-2xl border-2 border-stone-900 bg-white text-center">
+            <p className="font-display text-xs font-bold tracking-wide text-[#0F766E]">
               {t.qrPosterHeader}
             </p>
             {qrDataUrl ? (
@@ -205,7 +205,7 @@ export function QrGeneratorPanel({ nodes, onTestVisitorStart }: QrGeneratorPanel
               <button
                 type="button"
                 onClick={handleDownloadPoster}
-                className="min-h-[48px] px-4 py-2.5 rounded-xl bg-[#0F4C81] text-white font-semibold text-sm hover:bg-[#0B3B66] active:scale-[0.98] transition-all flex items-center justify-center gap-2 whitespace-nowrap"
+                className="min-h-[48px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white font-semibold text-sm hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2 whitespace-nowrap"
               >
                 <Download className="w-4 h-4 shrink-0" />
                 {t.qrDownloadPngBtn}

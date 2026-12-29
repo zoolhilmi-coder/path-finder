@@ -239,7 +239,7 @@ export function QrScannerModal({ nodes, onScannedNode, onClose }: QrScannerModal
         {/* Header */}
         <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <Camera className="w-5 h-5 text-[#0F4C81] shrink-0" />
+            <Camera className="w-5 h-5 text-[#0F766E] shrink-0" />
             <h2 className="font-display text-base font-bold text-slate-900">
               {t.qrScannerTitle}
             </h2>

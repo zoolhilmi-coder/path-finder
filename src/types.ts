@@ -1,28 +1,44 @@
 export type NodeType = 'start' | 'junction' | 'destination';
 
 export type SceneItemKind =
-  // Roads & Junctions (Jalan & Simpang)
+  // Indoor Corridors, Floors & Vertical Access (Koridor & Lantai Dalaman)
   | 'road-straight'
   | 'road-turn-left'
   | 'road-turn-right'
   | 'junction-3'
   | 'junction-4'
+  | 'hall-floor'
+  | 'corridor-carpet'
   | 'stairs'
-  // Building & Objects (Objek & Mercu Tanda)
+  | 'escalator'
+  // Indoor Building Structure, Doors, Lifts & Facilities (Item Dalaman Bangunan)
+  | 'wall-straight'
+  | 'wall-glass'
+  | 'room-box'
   | 'door'
   | 'door-left'
   | 'door-right'
   | 'door-double'
+  | 'fire-exit'
   | 'lift'
   | 'lift-left'
   | 'lift-right'
-  | 'chair'
+  | 'security-gate'
+  | 'toilet'
+  | 'surau'
+  | 'reception'
   | 'counter'
+  | 'atm-kiosk'
+  | 'vending'
+  | 'sofa'
+  | 'cafe-table'
+  | 'chair'
+  | 'plant-pot'
   | 'pillar'
-  | 'tree'
   | 'signboard'
   | 'signboard-left'
   | 'signboard-right'
+  | 'tree'
   // Directional Arrows (Anak Panah Arah)
   | 'arrow-up'
   | 'arrow-down'

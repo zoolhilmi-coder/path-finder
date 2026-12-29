@@ -54,7 +54,7 @@ export function CampusSchematic({
         </span>
       </div>
 
-      <div className="rounded-xl border border-slate-200/80 bg-[#F8FAFC] drafting-grid overflow-hidden">
+      <div className="rounded-xl border border-stone-200/80 bg-[#FAF8F4] drafting-grid overflow-hidden">
         <svg viewBox="0 0 100 100" className="w-full h-56 sm:h-64 select-none">
           {edges.map((edge) => {
             const pairKey = [edge.from, edge.to].sort().join('::');
@@ -73,7 +73,7 @@ export function CampusSchematic({
                 y1={fromPos.y}
                 x2={toPos.x}
                 y2={toPos.y}
-                stroke={isRouteEdge ? '#0F4C81' : '#CBD5E1'}
+                stroke={isRouteEdge ? '#0F766E' : '#CBD5E1'}
                 strokeWidth={isRouteEdge ? '1.8' : '0.9'}
                 strokeDasharray={isRouteEdge ? undefined : '1.6 1.2'}
               />
@@ -88,20 +88,20 @@ export function CampusSchematic({
             const isCurrent = node.id === currentNodeId;
             const isOnRoute = routeNodeIds.has(node.id);
             const fill = isCurrent
-              ? '#047857'
+              ? '#EA580C'
               : node.type === 'destination'
-              ? '#0F4C81'
+              ? '#0F766E'
               : node.type === 'start'
-              ? '#1E293B'
+              ? '#1C1917'
               : isOnRoute
-              ? '#3B82F6'
+              ? '#14B8A6'
               : '#FFFFFF';
 
             const stroke = isCurrent
-              ? '#047857'
+              ? '#EA580C'
               : node.type === 'destination' || isOnRoute
-              ? '#0F4C81'
-              : '#475569';
+              ? '#0F766E'
+              : '#57534E';
 
             return (
               <g
@@ -110,7 +110,7 @@ export function CampusSchematic({
                 className={onSelectNode ? 'cursor-pointer' : undefined}
               >
                 {isCurrent && (
-                  <circle cx={pos.x} cy={pos.y} r="5.6" fill="#047857" fillOpacity="0.16" />
+                  <circle cx={pos.x} cy={pos.y} r="5.6" fill="#EA580C" fillOpacity="0.18" />
                 )}
                 <circle
                   cx={pos.x}
@@ -145,12 +145,12 @@ export function CampusSchematic({
           {t.legendJunction}
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#0F4C81] inline-block" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#0F766E] inline-block" />
           {t.legendDestination}
         </span>
         {currentNodeId && (
           <span className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-700 inline-block" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#EA580C] inline-block" />
             {t.legendCurrent}
           </span>
         )}

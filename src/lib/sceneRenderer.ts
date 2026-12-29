@@ -15,46 +15,62 @@ export interface PaletteItemDef {
 }
 
 export const SCENE_PALETTE: PaletteItemDef[] = [
-  // Roads & Junctions (Jalan & Simpang)
+  // Indoor Corridors, Floors & Vertical Access (Koridor & Lantai Dalaman)
   {
     kind: 'road-straight',
     category: 'roads',
-    nameMs: 'Jalan Lurus',
-    nameEn: 'Straight Road',
+    nameMs: 'Koridor Lurus',
+    nameEn: 'Indoor Corridor',
     defaultScale: 1.0,
     hitRadius: 85,
   },
   {
     kind: 'road-turn-left',
     category: 'roads',
-    nameMs: 'Belok Kiri',
-    nameEn: 'Left Turn',
+    nameMs: 'Koridor Kiri',
+    nameEn: 'Corridor Left',
     defaultScale: 1.0,
     hitRadius: 85,
   },
   {
     kind: 'road-turn-right',
     category: 'roads',
-    nameMs: 'Belok Kanan',
-    nameEn: 'Right Turn',
+    nameMs: 'Koridor Kanan',
+    nameEn: 'Corridor Right',
     defaultScale: 1.0,
     hitRadius: 85,
   },
   {
     kind: 'junction-3',
     category: 'roads',
-    nameMs: 'Simpang 3',
-    nameEn: '3-Way Junction',
+    nameMs: 'Simpang 3 Koridor',
+    nameEn: '3-Way Hallway',
     defaultScale: 1.0,
     hitRadius: 95,
   },
   {
     kind: 'junction-4',
     category: 'roads',
-    nameMs: 'Simpang 4',
-    nameEn: '4-Way Crossroad',
+    nameMs: 'Simpang 4 Koridor',
+    nameEn: '4-Way Hallway',
     defaultScale: 1.0,
     hitRadius: 95,
+  },
+  {
+    kind: 'hall-floor',
+    category: 'roads',
+    nameMs: 'Ruang Lobi / Dewan',
+    nameEn: 'Lobby / Hall Floor',
+    defaultScale: 1.0,
+    hitRadius: 110,
+  },
+  {
+    kind: 'corridor-carpet',
+    category: 'roads',
+    nameMs: 'Koridor Karpet',
+    nameEn: 'Carpet Walkway',
+    defaultScale: 1.0,
+    hitRadius: 85,
   },
   {
     kind: 'stairs',
@@ -64,8 +80,41 @@ export const SCENE_PALETTE: PaletteItemDef[] = [
     defaultScale: 1.0,
     hitRadius: 72,
   },
+  {
+    kind: 'escalator',
+    category: 'roads',
+    nameMs: 'Eskalator',
+    nameEn: '3D Escalator',
+    defaultScale: 1.0,
+    hitRadius: 74,
+  },
 
-  // Architectural Objects & 3D Landmarks
+  // Indoor Building Structure, Doors, Lifts & Facilities
+  {
+    kind: 'wall-straight',
+    category: 'objects',
+    nameMs: 'Dinding Dalaman',
+    nameEn: 'Indoor Wall',
+    defaultScale: 1.0,
+    hitRadius: 84,
+  },
+  {
+    kind: 'wall-glass',
+    category: 'objects',
+    nameMs: 'Dinding Kaca',
+    nameEn: 'Glass Partition',
+    defaultScale: 1.0,
+    hitRadius: 84,
+  },
+  {
+    kind: 'room-box',
+    category: 'objects',
+    nameMs: 'Bilik / Pejabat',
+    nameEn: 'Room / Office',
+    defaultScale: 1.0,
+    defaultLabel: 'Bilik',
+    hitRadius: 76,
+  },
   {
     kind: 'door',
     category: 'objects',
@@ -94,9 +143,17 @@ export const SCENE_PALETTE: PaletteItemDef[] = [
     kind: 'door-double',
     category: 'objects',
     nameMs: 'Pintu Berkembar',
-    nameEn: 'Double Entrance',
+    nameEn: 'Double Door',
     defaultScale: 1.0,
     hitRadius: 72,
+  },
+  {
+    kind: 'fire-exit',
+    category: 'objects',
+    nameMs: 'Pintu Kecemasan',
+    nameEn: 'Emergency Exit',
+    defaultScale: 1.0,
+    hitRadius: 62,
   },
   {
     kind: 'lift',
@@ -123,6 +180,78 @@ export const SCENE_PALETTE: PaletteItemDef[] = [
     hitRadius: 68,
   },
   {
+    kind: 'security-gate',
+    category: 'objects',
+    nameMs: 'Pintu Akses',
+    nameEn: 'Turnstile Gate',
+    defaultScale: 1.0,
+    hitRadius: 68,
+  },
+  {
+    kind: 'toilet',
+    category: 'objects',
+    nameMs: 'Tandas (WC)',
+    nameEn: 'Restroom / WC',
+    defaultScale: 1.0,
+    hitRadius: 66,
+  },
+  {
+    kind: 'surau',
+    category: 'objects',
+    nameMs: 'Surau',
+    nameEn: 'Prayer Room',
+    defaultScale: 1.0,
+    hitRadius: 66,
+  },
+  {
+    kind: 'reception',
+    category: 'objects',
+    nameMs: 'Kaunter Resepsi',
+    nameEn: 'Reception Desk',
+    defaultScale: 1.0,
+    hitRadius: 76,
+  },
+  {
+    kind: 'counter',
+    category: 'objects',
+    nameMs: 'Kaunter Info',
+    nameEn: 'Info Desk',
+    defaultScale: 1.0,
+    hitRadius: 72,
+  },
+  {
+    kind: 'atm-kiosk',
+    category: 'objects',
+    nameMs: 'ATM / Kiosk',
+    nameEn: 'ATM / Kiosk',
+    defaultScale: 1.0,
+    hitRadius: 56,
+  },
+  {
+    kind: 'vending',
+    category: 'objects',
+    nameMs: 'Mesin Layan Diri',
+    nameEn: 'Vending Machine',
+    defaultScale: 1.0,
+    hitRadius: 56,
+  },
+  {
+    kind: 'sofa',
+    category: 'objects',
+    nameMs: 'Sofa Lobi',
+    nameEn: 'Lobby Sofa',
+    defaultScale: 1.0,
+    hitRadius: 64,
+  },
+  {
+    kind: 'cafe-table',
+    category: 'objects',
+    nameMs: 'Meja Menunggu',
+    nameEn: 'Lounge Table',
+    defaultScale: 1.0,
+    hitRadius: 62,
+  },
+  {
     kind: 'chair',
     category: 'objects',
     nameMs: 'Kerusi / Bangku',
@@ -131,12 +260,12 @@ export const SCENE_PALETTE: PaletteItemDef[] = [
     hitRadius: 55,
   },
   {
-    kind: 'counter',
+    kind: 'plant-pot',
     category: 'objects',
-    nameMs: 'Kaunter / Pondok',
-    nameEn: 'Desk / Kiosk',
+    nameMs: 'Pokok Pasu',
+    nameEn: 'Indoor Plant',
     defaultScale: 1.0,
-    hitRadius: 72,
+    hitRadius: 48,
   },
   {
     kind: 'pillar',
@@ -145,14 +274,6 @@ export const SCENE_PALETTE: PaletteItemDef[] = [
     nameEn: '3D Pillar',
     defaultScale: 1.0,
     hitRadius: 42,
-  },
-  {
-    kind: 'tree',
-    category: 'objects',
-    nameMs: 'Pokok',
-    nameEn: '3D Tree',
-    defaultScale: 1.0,
-    hitRadius: 52,
   },
   {
     kind: 'signboard',
@@ -177,6 +298,14 @@ export const SCENE_PALETTE: PaletteItemDef[] = [
     nameEn: 'Right Signboard',
     defaultScale: 1.0,
     hitRadius: 64,
+  },
+  {
+    kind: 'tree',
+    category: 'objects',
+    nameMs: 'Pokok Luar',
+    nameEn: 'Outdoor Tree',
+    defaultScale: 1.0,
+    hitRadius: 52,
   },
 
   // 3D Navigation Arrows & Puck
@@ -259,53 +388,111 @@ export function getPaletteItemLabel(kind: SceneItemKind, lang: Language): string
 }
 
 // ============================================================================
-// 3D NAVIGATION CAMERA PROJECTION (Google Maps / Apple Maps / Waze Style)
+// FULL-SCREEN TRUE 3D PERSPECTIVE FLOOR PROJECTION (Exact Invertible Homography)
 // ============================================================================
-const HORIZON_Y = 92;
-const PLAYFIELD_H = 642;
-const PERSP_POW = 1.14;
+const PERSP_CX = SCENE_WIDTH / 2;   // 500
+const PERSP_CY = SCENE_HEIGHT / 2;  // 375
+const PERSP_K = 0.00056;            // True 3D perspective convergence (unmistakable 3D tilt!)
+const TILT_Y_RATIO = 0.72;          // Vertical foreshortening of the tilted indoor floor
+const PERSP_MIN_DENOM = 0.3;
 
 export function projectNav3D(x: number, y: number): { sx: number; sy: number; depthScale: number } {
-  const t = Math.max(0, Math.min(1, y / SCENE_HEIGHT));
-  const depthScale = 0.6 + 0.48 * t;
-  const sx = SCENE_WIDTH / 2 + (x - SCENE_WIDTH / 2) * depthScale;
-  const sy = HORIZON_Y + PLAYFIELD_H * Math.pow(t, PERSP_POW);
-  return { sx, sy, depthScale };
-}
-
-export function unprojectNav3D(sx: number, sy: number): { x: number; y: number } {
-  const u = Math.max(0.001, Math.min(1, (sy - HORIZON_Y) / PLAYFIELD_H));
-  const t = Math.pow(u, 1 / PERSP_POW);
-  const depthScale = 0.6 + 0.48 * t;
-  const x = SCENE_WIDTH / 2 + (sx - SCENE_WIDTH / 2) / depthScale;
-  const y = t * SCENE_HEIGHT;
+  const dx = x - PERSP_CX;
+  const dy = y - PERSP_CY;
+  const denom = Math.max(PERSP_MIN_DENOM, 1 - dy * PERSP_K);
+  const depthScale = 1 / denom;
   return {
-    x: Math.max(20, Math.min(SCENE_WIDTH - 20, Math.round(x))),
-    y: Math.max(20, Math.min(SCENE_HEIGHT - 20, Math.round(y))),
+    sx: PERSP_CX + dx * depthScale,
+    sy: PERSP_CY + dy * TILT_Y_RATIO * depthScale,
+    depthScale,
   };
 }
 
-let cachedRoadOffscreen: HTMLCanvasElement | null = null;
-function getRoadOffscreenCanvas(): HTMLCanvasElement | null {
+export function unprojectNav3D(sx: number, sy: number): { x: number; y: number } {
+  const sdy = sy - PERSP_CY;
+  const invDenom = Math.max(0.16, TILT_Y_RATIO + sdy * PERSP_K);
+  const dy = sdy / invDenom;
+  const denom = Math.max(PERSP_MIN_DENOM, 1 - dy * PERSP_K);
+  const dx = (sx - PERSP_CX) * denom;
+  return {
+    x: Math.max(-2400, Math.min(3400, Math.round(PERSP_CX + dx))),
+    y: Math.max(-2000, Math.min(2800, Math.round(PERSP_CY + dy))),
+  };
+}
+
+// Reusable 2x Retina scratch canvas for unbounded per-item 3D perspective floor warping
+const FLAT_ITEM_HALF = 148;
+const FLAT_ITEM_DPR = 2;
+let cachedFlatScratch: HTMLCanvasElement | null = null;
+function getFlatItemScratchCanvas(): HTMLCanvasElement | null {
   if (typeof document === 'undefined') return null;
-  if (!cachedRoadOffscreen) {
-    cachedRoadOffscreen = document.createElement('canvas');
-    cachedRoadOffscreen.width = SCENE_WIDTH;
-    cachedRoadOffscreen.height = SCENE_HEIGHT;
+  if (!cachedFlatScratch) {
+    cachedFlatScratch = document.createElement('canvas');
+    cachedFlatScratch.width = FLAT_ITEM_HALF * 2 * FLAT_ITEM_DPR;
+    cachedFlatScratch.height = FLAT_ITEM_HALF * 2 * FLAT_ITEM_DPR;
   }
-  return cachedRoadOffscreen;
+  return cachedFlatScratch;
+}
+
+function drawFlatItemPerspective3D(
+  ctx: CanvasRenderingContext2D,
+  item: SceneItem,
+  lang: Language
+) {
+  const scratch = getFlatItemScratchCanvas();
+  if (!scratch) return;
+  const sctx = scratch.getContext('2d');
+  if (!sctx) return;
+
+  const sizePx = FLAT_ITEM_HALF * 2 * FLAT_ITEM_DPR;
+  sctx.clearRect(0, 0, sizePx, sizePx);
+  sctx.save();
+  sctx.scale(FLAT_ITEM_DPR, FLAT_ITEM_DPR);
+  sctx.translate(FLAT_ITEM_HALF, FLAT_ITEM_HALF);
+  sctx.rotate((item.rotation * Math.PI) / 180);
+  drawSceneItemShape(sctx, item, lang);
+  sctx.restore();
+
+  const worldHalf = FLAT_ITEM_HALF * item.scale;
+  const strips = 36;
+  const srcStripH = sizePx / strips;
+  const worldStripH = (worldHalf * 2) / strips;
+
+  for (let i = 0; i < strips; i++) {
+    const wy0 = item.y - worldHalf + i * worldStripH;
+    const wy1 = wy0 + worldStripH;
+    if (wy0 < -1800) continue;
+    const pL = projectNav3D(item.x - worldHalf, wy0);
+    const pR = projectNav3D(item.x + worldHalf, wy0);
+    const pNext = projectNav3D(item.x, wy1);
+    const dstW = pR.sx - pL.sx;
+    const dstH = Math.max(0.8, pNext.sy - pL.sy + 0.9);
+    if (dstW <= 0.5) continue;
+    ctx.drawImage(
+      scratch,
+      0,
+      i * srcStripH,
+      sizePx,
+      srcStripH,
+      pL.sx,
+      pL.sy,
+      dstW,
+      dstH
+    );
+  }
 }
 
 // ============================================================================
-// 3D DRAWING HELPERS
+// 3D INDOOR ARCHITECTURAL DRAWING HELPERS
 // ============================================================================
-const ROAD_CURB_SHADOW = 'rgba(15, 23, 42, 0.22)';
-const ROAD_CURB_SIDE = '#94A3B8';
-const ROAD_CURB_TOP = '#F8FAFC';
-const ROAD_ASPHALT_TOP = '#475569';
-const ROAD_ASPHALT_BOT = '#334155';
-const ROAD_EDGE_LINE = 'rgba(248, 250, 252, 0.72)';
-const ROAD_CENTER_DASH = '#FACC15';
+const CORRIDOR_SHADOW = 'rgba(28, 25, 23, 0.12)';
+const CORRIDOR_WALL_SIDE = '#A8A29E';
+const CORRIDOR_WALL_TOP = '#D6D3CD';
+const CORRIDOR_TILE_TOP = '#FFFFFF';
+const CORRIDOR_TILE_BOT = '#FAF8F4';
+const CORRIDOR_TILE_GROUT = 'rgba(168, 162, 158, 0.34)';
+const CORRIDOR_RUNNER_FILL = 'rgba(13, 148, 136, 0.13)';
+const CORRIDOR_GUIDE_LINE = '#0D9488';
 
 function drawRoundRectPath(
   ctx: CanvasRenderingContext2D,
@@ -395,37 +582,63 @@ function drawExtrudedBox(
   ctx.stroke();
 }
 
-function createAsphaltGradient(ctx: CanvasRenderingContext2D) {
+function createIndoorTileGradient(ctx: CanvasRenderingContext2D) {
   const g = ctx.createLinearGradient(-120, -120, 120, 120);
-  g.addColorStop(0, ROAD_ASPHALT_TOP);
-  g.addColorStop(1, ROAD_ASPHALT_BOT);
+  g.addColorStop(0, CORRIDOR_TILE_TOP);
+  g.addColorStop(1, CORRIDOR_TILE_BOT);
   return g;
 }
 
-function drawZebraStripes(
+function drawIndoorTileGrid(
+  ctx: CanvasRenderingContext2D,
+  minX: number,
+  minY: number,
+  maxX: number,
+  maxY: number,
+  tileSize = 26
+) {
+  ctx.save();
+  ctx.strokeStyle = CORRIDOR_TILE_GROUT;
+  ctx.lineWidth = 1.1;
+  for (let x = Math.ceil(minX / tileSize) * tileSize; x <= maxX; x += tileSize) {
+    ctx.beginPath();
+    ctx.moveTo(x, minY);
+    ctx.lineTo(x, maxY);
+    ctx.stroke();
+  }
+  for (let y = Math.ceil(minY / tileSize) * tileSize; y <= maxY; y += tileSize) {
+    ctx.beginPath();
+    ctx.moveTo(minX, y);
+    ctx.lineTo(maxX, y);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawIndoorThresholdStrip(
   ctx: CanvasRenderingContext2D,
   x: number,
   y: number,
   horizontal: boolean
 ) {
   ctx.save();
-  ctx.fillStyle = 'rgba(248, 250, 252, 0.85)';
+  ctx.fillStyle = 'rgba(13, 148, 136, 0.16)';
+  ctx.strokeStyle = 'rgba(15, 118, 110, 0.42)';
+  ctx.lineWidth = 1.2;
   if (horizontal) {
-    for (let dx = -34; dx <= 34; dx += 13.5) {
-      drawRoundRectPath(ctx, x + dx - 3.5, y - 9, 7, 18, 2);
-      ctx.fill();
-    }
+    drawRoundRectPath(ctx, x - 38, y - 4.5, 76, 9, 3);
+    ctx.fill();
+    ctx.stroke();
   } else {
-    for (let dy = -34; dy <= 34; dy += 13.5) {
-      drawRoundRectPath(ctx, x - 9, y + dy - 3.5, 18, 7, 2);
-      ctx.fill();
-    }
+    drawRoundRectPath(ctx, x - 4.5, y - 38, 9, 76, 3);
+    ctx.fill();
+    ctx.stroke();
   }
   ctx.restore();
 }
 
 /**
- * Draws a single 3D navigation-app style SceneItem centered at (0, 0).
+ * Draws a single 3D indoor architectural SceneItem centered at (0, 0).
  */
 export function drawSceneItemShape(
   ctx: CanvasRenderingContext2D,
@@ -438,39 +651,49 @@ export function drawSceneItemShape(
 
   switch (item.kind) {
     // ========================================================================
-    // 3D NAVIGATION ROADS & JUNCTIONS (ASPHALT + RAISED SIDEWALK KERB)
+    // 3D INDOOR BUILDING CORRIDORS & TILED WALKWAYS (NOT OUTDOOR TAR ROADS!)
     // ========================================================================
     case 'road-straight': {
-      // Soft ground drop shadow
-      ctx.fillStyle = ROAD_CURB_SHADOW;
-      ctx.fillRect(-66, -104, 140, 224);
+      // Soft floor drop shadow
+      ctx.fillStyle = CORRIDOR_SHADOW;
+      ctx.fillRect(-66, -106, 138, 224);
 
-      // 3D raised concrete curb side wall
-      ctx.fillStyle = ROAD_CURB_SIDE;
-      ctx.fillRect(-68, -106, 136, 224);
+      // 3D indoor corridor skirting / baseboard edge
+      ctx.fillStyle = CORRIDOR_WALL_SIDE;
+      ctx.fillRect(-68, -108, 136, 224);
 
-      // Sidewalk curb top deck
-      ctx.fillStyle = ROAD_CURB_TOP;
+      // Architectural trim lip
+      ctx.fillStyle = CORRIDOR_WALL_TOP;
       ctx.fillRect(-68, -114, 136, 228);
 
-      // Crisp asphalt road surface
-      ctx.fillStyle = createAsphaltGradient(ctx);
-      ctx.fillRect(-52, -114, 104, 228);
-
-      // Outer white lane stripes
-      ctx.strokeStyle = ROAD_EDGE_LINE;
-      ctx.lineWidth = 2.6;
+      // Bright porcelain/limestone indoor floor surface
+      ctx.save();
       ctx.beginPath();
-      ctx.moveTo(-44, -112);
-      ctx.lineTo(-44, 112);
-      ctx.moveTo(44, -112);
-      ctx.lineTo(44, 112);
+      ctx.rect(-56, -114, 112, 228);
+      ctx.clip();
+      ctx.fillStyle = createIndoorTileGradient(ctx);
+      ctx.fillRect(-56, -114, 112, 228);
+      drawIndoorTileGrid(ctx, -56, -114, 56, 114, 28);
+
+      // Subtle sky-blue indoor wayfinding floor runner
+      ctx.fillStyle = CORRIDOR_RUNNER_FILL;
+      ctx.fillRect(-18, -114, 36, 228);
+      ctx.restore();
+
+      // Crisp corridor inner edge trim lines
+      ctx.strokeStyle = 'rgba(100, 116, 139, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-55, -114);
+      ctx.lineTo(-55, 114);
+      ctx.moveTo(55, -114);
+      ctx.lineTo(55, 114);
       ctx.stroke();
 
-      // Golden navigation centerline dashes
-      ctx.strokeStyle = ROAD_CENTER_DASH;
-      ctx.lineWidth = 3.5;
-      ctx.setLineDash([16, 14]);
+      // Clean blue indoor floor guidance dashes
+      ctx.strokeStyle = CORRIDOR_GUIDE_LINE;
+      ctx.lineWidth = 3;
+      ctx.setLineDash([12, 12]);
       ctx.beginPath();
       ctx.moveTo(0, -102);
       ctx.lineTo(0, 102);
@@ -497,49 +720,58 @@ export function drawSceneItemShape(
         ctx.closePath();
       };
 
-      // Shadow + 3D Curb Extrusion + Top Sidewalk
-      ctx.fillStyle = ROAD_CURB_SHADOW;
-      traceCurb(7, 12);
+      const traceFloor = () => {
+        ctx.beginPath();
+        ctx.moveTo(-56, 114);
+        ctx.lineTo(-56, 56);
+        ctx.lineTo(-114, 56);
+        ctx.lineTo(-114, -56);
+        ctx.lineTo(38, -56);
+        ctx.quadraticCurveTo(56, -56, 56, -38);
+        ctx.lineTo(56, 114);
+        ctx.closePath();
+      };
+
+      ctx.fillStyle = CORRIDOR_SHADOW;
+      traceCurb(6, 10);
       ctx.fill();
 
-      ctx.fillStyle = ROAD_CURB_SIDE;
-      traceCurb(0, 8);
+      ctx.fillStyle = CORRIDOR_WALL_SIDE;
+      traceCurb(0, 7);
       ctx.fill();
 
-      ctx.fillStyle = ROAD_CURB_TOP;
+      ctx.fillStyle = CORRIDOR_WALL_TOP;
       traceCurb(0, 0);
       ctx.fill();
 
-      // Asphalt surface
-      ctx.fillStyle = createAsphaltGradient(ctx);
-      ctx.beginPath();
-      ctx.moveTo(-52, 114);
-      ctx.lineTo(-52, 52);
-      ctx.lineTo(-114, 52);
-      ctx.lineTo(-114, -52);
-      ctx.lineTo(36, -52);
-      ctx.quadraticCurveTo(52, -52, 52, -36);
-      ctx.lineTo(52, 114);
-      ctx.closePath();
-      ctx.fill();
+      // Clipped indoor porcelain tiled floor
+      ctx.save();
+      traceFloor();
+      ctx.clip();
+      ctx.fillStyle = createIndoorTileGradient(ctx);
+      ctx.fillRect(-120, -120, 240, 240);
+      drawIndoorTileGrid(ctx, -114, -60, 60, 114, 28);
+      ctx.restore();
 
-      // White outer road edge markings
-      ctx.strokeStyle = ROAD_EDGE_LINE;
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      ctx.moveTo(-44, 112);
-      ctx.lineTo(-44, 44);
-      ctx.lineTo(-112, 44);
-      ctx.moveTo(-112, -44);
-      ctx.lineTo(32, -44);
-      ctx.quadraticCurveTo(44, -44, 44, -32);
-      ctx.lineTo(44, 112);
+      // Subtle inner baseboard border
+      ctx.strokeStyle = 'rgba(100, 116, 139, 0.35)';
+      ctx.lineWidth = 2;
+      traceFloor();
       ctx.stroke();
 
-      // Golden smooth-curved centerline
-      ctx.strokeStyle = ROAD_CENTER_DASH;
-      ctx.lineWidth = 3.5;
-      ctx.setLineDash([14, 13]);
+      // Smooth blue indoor wayfinding floor curve
+      ctx.strokeStyle = CORRIDOR_RUNNER_FILL;
+      ctx.lineWidth = 34;
+      ctx.beginPath();
+      ctx.moveTo(0, 110);
+      ctx.lineTo(0, 18);
+      ctx.quadraticCurveTo(0, 0, -18, 0);
+      ctx.lineTo(-110, 0);
+      ctx.stroke();
+
+      ctx.strokeStyle = CORRIDOR_GUIDE_LINE;
+      ctx.lineWidth = 3;
+      ctx.setLineDash([12, 11]);
       ctx.beginPath();
       ctx.moveTo(0, 102);
       ctx.lineTo(0, 18);
@@ -548,8 +780,7 @@ export function drawSceneItemShape(
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Crosswalk near turn entry
-      drawZebraStripes(ctx, 0, 74, true);
+      drawIndoorThresholdStrip(ctx, 0, 76, true);
 
       ctx.restore();
       break;
@@ -569,62 +800,70 @@ export function drawSceneItemShape(
         ctx.closePath();
       };
 
-      ctx.fillStyle = ROAD_CURB_SHADOW;
-      traceCurbT(7, 12);
+      const traceFloorT = () => {
+        ctx.beginPath();
+        ctx.moveTo(-124, -55);
+        ctx.lineTo(124, -55);
+        ctx.lineTo(124, 55);
+        ctx.lineTo(55, 55);
+        ctx.lineTo(55, 124);
+        ctx.lineTo(-55, 124);
+        ctx.lineTo(-55, 55);
+        ctx.lineTo(-124, 55);
+        ctx.closePath();
+      };
+
+      ctx.fillStyle = CORRIDOR_SHADOW;
+      traceCurbT(6, 10);
       ctx.fill();
 
-      ctx.fillStyle = ROAD_CURB_SIDE;
-      traceCurbT(0, 8);
+      ctx.fillStyle = CORRIDOR_WALL_SIDE;
+      traceCurbT(0, 7);
       ctx.fill();
 
-      ctx.fillStyle = ROAD_CURB_TOP;
+      ctx.fillStyle = CORRIDOR_WALL_TOP;
       traceCurbT(0, 0);
       ctx.fill();
 
-      // Asphalt T-Junction
-      ctx.fillStyle = createAsphaltGradient(ctx);
-      ctx.beginPath();
-      ctx.moveTo(-124, -50);
-      ctx.lineTo(124, -50);
-      ctx.lineTo(124, 50);
-      ctx.lineTo(50, 50);
-      ctx.lineTo(50, 124);
-      ctx.lineTo(-50, 124);
-      ctx.lineTo(-50, 50);
-      ctx.lineTo(-124, 50);
-      ctx.closePath();
-      ctx.fill();
+      // Clipped indoor porcelain tiled T-hallway
+      ctx.save();
+      traceFloorT();
+      ctx.clip();
+      ctx.fillStyle = createIndoorTileGradient(ctx);
+      ctx.fillRect(-130, -130, 260, 260);
+      drawIndoorTileGrid(ctx, -124, -56, 124, 124, 28);
 
-      // White road border lines
-      ctx.strokeStyle = ROAD_EDGE_LINE;
-      ctx.lineWidth = 2.5;
+      // Central indoor foyer compass inlay tile
+      ctx.fillStyle = 'rgba(13, 148, 136, 0.11)';
       ctx.beginPath();
-      ctx.moveTo(-122, -43);
-      ctx.lineTo(122, -43);
-      ctx.moveTo(-122, 43);
-      ctx.lineTo(-43, 43);
-      ctx.lineTo(-43, 122);
-      ctx.moveTo(122, 43);
-      ctx.lineTo(43, 43);
-      ctx.lineTo(43, 122);
+      ctx.arc(0, 0, 34, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(15, 118, 110, 0.3)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.strokeStyle = 'rgba(100, 116, 139, 0.35)';
+      ctx.lineWidth = 2;
+      traceFloorT();
       ctx.stroke();
 
-      // Pedestrian crosswalk zebra stripes on all 3 arms
-      drawZebraStripes(ctx, 0, 74, true);
-      drawZebraStripes(ctx, -74, 0, false);
-      drawZebraStripes(ctx, 74, 0, false);
+      // Subtle architectural junction threshold strips
+      drawIndoorThresholdStrip(ctx, 0, 78, true);
+      drawIndoorThresholdStrip(ctx, -78, 0, false);
+      drawIndoorThresholdStrip(ctx, 78, 0, false);
 
-      // Center golden dashes
-      ctx.strokeStyle = ROAD_CENTER_DASH;
-      ctx.lineWidth = 3.2;
-      ctx.setLineDash([12, 12]);
+      // Clean blue guide dashes on the 3 indoor corridor arms
+      ctx.strokeStyle = CORRIDOR_GUIDE_LINE;
+      ctx.lineWidth = 2.8;
+      ctx.setLineDash([10, 10]);
       ctx.beginPath();
-      ctx.moveTo(-115, 0);
-      ctx.lineTo(-92, 0);
-      ctx.moveTo(92, 0);
-      ctx.lineTo(115, 0);
-      ctx.moveTo(0, 92);
-      ctx.lineTo(0, 115);
+      ctx.moveTo(-116, 0);
+      ctx.lineTo(-42, 0);
+      ctx.moveTo(42, 0);
+      ctx.lineTo(116, 0);
+      ctx.moveTo(0, 42);
+      ctx.lineTo(0, 116);
       ctx.stroke();
       ctx.setLineDash([]);
       break;
@@ -648,46 +887,218 @@ export function drawSceneItemShape(
         ctx.closePath();
       };
 
-      ctx.fillStyle = ROAD_CURB_SHADOW;
-      traceCurbCross(7, 12);
+      const traceFloorCross = () => {
+        ctx.beginPath();
+        ctx.moveTo(-55, -124);
+        ctx.lineTo(55, -124);
+        ctx.lineTo(55, -55);
+        ctx.lineTo(124, -55);
+        ctx.lineTo(124, 55);
+        ctx.lineTo(55, 55);
+        ctx.lineTo(55, 124);
+        ctx.lineTo(-55, 124);
+        ctx.lineTo(-55, 55);
+        ctx.lineTo(-124, 55);
+        ctx.lineTo(-124, -55);
+        ctx.lineTo(-55, -55);
+        ctx.closePath();
+      };
+
+      ctx.fillStyle = CORRIDOR_SHADOW;
+      traceCurbCross(6, 10);
       ctx.fill();
 
-      ctx.fillStyle = ROAD_CURB_SIDE;
-      traceCurbCross(0, 8);
+      ctx.fillStyle = CORRIDOR_WALL_SIDE;
+      traceCurbCross(0, 7);
       ctx.fill();
 
-      ctx.fillStyle = ROAD_CURB_TOP;
+      ctx.fillStyle = CORRIDOR_WALL_TOP;
       traceCurbCross(0, 0);
       ctx.fill();
 
-      // Asphalt 4-Way Crossroad
-      ctx.fillStyle = createAsphaltGradient(ctx);
+      ctx.save();
+      traceFloorCross();
+      ctx.clip();
+      ctx.fillStyle = createIndoorTileGradient(ctx);
+      ctx.fillRect(-130, -130, 260, 260);
+      drawIndoorTileGrid(ctx, -124, -124, 124, 124, 28);
+
+      // Central indoor atrium marble medallion
+      ctx.fillStyle = 'rgba(13, 148, 136, 0.12)';
       ctx.beginPath();
-      ctx.moveTo(-50, -124);
-      ctx.lineTo(50, -124);
-      ctx.lineTo(50, -50);
-      ctx.lineTo(124, -50);
-      ctx.lineTo(124, 50);
-      ctx.lineTo(50, 50);
-      ctx.lineTo(50, 124);
-      ctx.lineTo(-50, 124);
-      ctx.lineTo(-50, 50);
-      ctx.lineTo(-124, 50);
-      ctx.lineTo(-124, -50);
-      ctx.lineTo(-50, -50);
-      ctx.closePath();
+      ctx.arc(0, 0, 38, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(15, 118, 110, 0.34)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.strokeStyle = 'rgba(100, 116, 139, 0.35)';
+      ctx.lineWidth = 2;
+      traceFloorCross();
+      ctx.stroke();
+
+      drawIndoorThresholdStrip(ctx, 0, -78, true);
+      drawIndoorThresholdStrip(ctx, 0, 78, true);
+      drawIndoorThresholdStrip(ctx, -78, 0, false);
+      drawIndoorThresholdStrip(ctx, 78, 0, false);
+      break;
+    }
+
+    case 'hall-floor': {
+      // Wide polished marble / porcelain indoor lobby / foyer / hall floor deck
+      ctx.fillStyle = CORRIDOR_SHADOW;
+      drawRoundRectPath(ctx, -124, -92, 256, 200, 14);
       ctx.fill();
 
-      // Subtle center intersection box diamond
-      ctx.strokeStyle = 'rgba(250, 204, 21, 0.35)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(-36, -36, 72, 72);
+      ctx.fillStyle = CORRIDOR_WALL_SIDE;
+      drawRoundRectPath(ctx, -128, -96, 256, 200, 14);
+      ctx.fill();
 
-      // Zebra crosswalks on all 4 arms
-      drawZebraStripes(ctx, 0, -74, true);
-      drawZebraStripes(ctx, 0, 74, true);
-      drawZebraStripes(ctx, -74, 0, false);
-      drawZebraStripes(ctx, 74, 0, false);
+      ctx.fillStyle = CORRIDOR_WALL_TOP;
+      drawRoundRectPath(ctx, -128, -102, 256, 200, 14);
+      ctx.fill();
+
+      ctx.save();
+      drawRoundRectPath(ctx, -118, -92, 236, 180, 10);
+      ctx.clip();
+      const hallGrad = ctx.createLinearGradient(-118, -92, 118, 88);
+      hallGrad.addColorStop(0, '#FFFFFF');
+      hallGrad.addColorStop(0.5, '#FAF8F4');
+      hallGrad.addColorStop(1, '#F2EFE9');
+      ctx.fillStyle = hallGrad;
+      ctx.fillRect(-118, -92, 236, 180);
+      drawIndoorTileGrid(ctx, -118, -92, 118, 88, 34);
+
+      // Decorative recessed lobby border frame
+      ctx.strokeStyle = 'rgba(15, 118, 110, 0.24)';
+      ctx.lineWidth = 3;
+      drawRoundRectPath(ctx, -98, -72, 196, 140, 8);
+      ctx.stroke();
+
+      // Center architectural floor compass diamond
+      ctx.fillStyle = 'rgba(13, 148, 136, 0.09)';
+      ctx.beginPath();
+      ctx.moveTo(0, -34);
+      ctx.lineTo(44, -2);
+      ctx.lineTo(0, 30);
+      ctx.lineTo(-44, -2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(15, 118, 110, 0.24)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.restore();
+      break;
+    }
+
+    case 'corridor-carpet': {
+      // Plush indoor office / hotel / hospital carpeted corridor
+      ctx.fillStyle = CORRIDOR_SHADOW;
+      ctx.fillRect(-66, -106, 138, 224);
+
+      ctx.fillStyle = CORRIDOR_WALL_SIDE;
+      ctx.fillRect(-68, -108, 136, 224);
+
+      ctx.fillStyle = '#E2E8F0';
+      ctx.fillRect(-68, -114, 136, 228);
+
+      // Rich teal-slate woven carpet runner
+      const carpGrad = ctx.createLinearGradient(-56, -114, 56, 114);
+      carpGrad.addColorStop(0, '#0F766E');
+      carpGrad.addColorStop(0.5, '#115E59');
+      carpGrad.addColorStop(1, '#134E4A');
+      ctx.fillStyle = carpGrad;
+      ctx.fillRect(-54, -114, 108, 228);
+
+      // Subtle warm champagne trim borders
+      ctx.strokeStyle = 'rgba(253, 230, 138, 0.65)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(-45, -112);
+      ctx.lineTo(-45, 112);
+      ctx.moveTo(45, -112);
+      ctx.lineTo(45, 112);
+      ctx.stroke();
+
+      // Subtle woven carpet texture lines
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+      ctx.lineWidth = 1.4;
+      for (let y = -98; y <= 98; y += 18) {
+        ctx.beginPath();
+        ctx.moveTo(-40, y);
+        ctx.lineTo(40, y);
+        ctx.stroke();
+      }
+      break;
+    }
+
+    case 'escalator': {
+      // 3D Stainless-Steel & Glass-Balustrade Indoor Escalator
+      drawGroundShadow(ctx, 6, 56, 68, 24, 0.22);
+
+      // Outer metallic casing base
+      ctx.fillStyle = '#475569';
+      drawRoundRectPath(ctx, -54, -56, 108, 124, 10);
+      ctx.fill();
+
+      // Top & bottom stainless-steel comb landing plates
+      const plateGrad = ctx.createLinearGradient(-46, -54, 46, -34);
+      plateGrad.addColorStop(0, '#E2E8F0');
+      plateGrad.addColorStop(1, '#94A3B8');
+      ctx.fillStyle = plateGrad;
+      ctx.fillRect(-42, -54, 84, 18);
+      ctx.fillRect(-42, 42, 84, 18);
+
+      // Ribbed dark metallic moving steps with safety yellow demarcation lines
+      for (let i = 0; i < 6; i++) {
+        const sy = -34 + i * 12.5;
+        ctx.fillStyle = i % 2 === 0 ? '#64748B' : '#475569';
+        ctx.fillRect(-40, sy, 80, 9);
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(-40, sy + 9, 80, 3.5);
+        // Yellow step safety border
+        ctx.fillStyle = '#FACC15';
+        ctx.fillRect(-40, sy, 4, 9);
+        ctx.fillRect(36, sy, 4, 9);
+      }
+
+      // Translucent blue glass balustrades on left & right
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+      ctx.strokeStyle = '#0284C7';
+      ctx.lineWidth = 2;
+      drawRoundRectPath(ctx, -54, -62, 12, 128, 6);
+      ctx.fill();
+      ctx.stroke();
+      drawRoundRectPath(ctx, 42, -62, 12, 128, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      // Sleek black rubber moving handrails on top
+      ctx.strokeStyle = '#0F172A';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(-48, -56);
+      ctx.lineTo(-48, 60);
+      ctx.moveTo(48, -56);
+      ctx.lineTo(48, 60);
+      ctx.stroke();
+
+      // Glowing cyan direction chevron
+      ctx.fillStyle = '#38BDF8';
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, -24);
+      ctx.lineTo(18, -2);
+      ctx.lineTo(7, -2);
+      ctx.lineTo(7, 26);
+      ctx.lineTo(-7, 26);
+      ctx.lineTo(-7, -2);
+      ctx.lineTo(-18, -2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
       break;
     }
 
@@ -1597,6 +2008,603 @@ export function drawSceneItemShape(
       break;
     }
 
+    // ========================================================================
+    // NEW 3D INDOOR BUILDING ITEMS (WALLS, ROOMS, FACILITIES & FURNITURE)
+    // ========================================================================
+    case 'wall-straight': {
+      // 3D Architectural Drywall Partition Wall with baseboard & top cap
+      drawGroundShadow(ctx, 4, 18, 92, 14, 0.2);
+
+      // Vertical front drywall face
+      ctx.fillStyle = '#CBD5E1';
+      drawRoundRectPath(ctx, -90, -14, 180, 32, 5);
+      ctx.fill();
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Dark slate baseboard skirt along bottom
+      ctx.fillStyle = '#64748B';
+      ctx.fillRect(-88, 10, 176, 7);
+
+      // Top architectural wall cap (bright white lit surface)
+      const capGrad = ctx.createLinearGradient(-90, -28, -90, -8);
+      capGrad.addColorStop(0, '#FFFFFF');
+      capGrad.addColorStop(1, '#E2E8F0');
+      ctx.fillStyle = capGrad;
+      drawRoundRectPath(ctx, -90, -26, 180, 16, 4);
+      ctx.fill();
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Subtle vertical drywall seam joints
+      ctx.strokeStyle = 'rgba(100, 116, 139, 0.28)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(-30, -10);
+      ctx.lineTo(-30, 10);
+      ctx.moveTo(30, -10);
+      ctx.lineTo(30, 10);
+      ctx.stroke();
+      break;
+    }
+
+    case 'wall-glass': {
+      // 3D Translucent Office / Mall Glass Partition Wall with Aluminum Mullions
+      drawGroundShadow(ctx, 4, 18, 90, 12, 0.16);
+
+      // Bottom aluminum track
+      ctx.fillStyle = '#475569';
+      drawRoundRectPath(ctx, -90, 8, 180, 10, 3);
+      ctx.fill();
+
+      // Translucent cyan glass panels
+      const glassGrad = ctx.createLinearGradient(-90, -34, 90, 12);
+      glassGrad.addColorStop(0, 'rgba(186, 230, 253, 0.84)');
+      glassGrad.addColorStop(0.5, 'rgba(125, 211, 252, 0.62)');
+      glassGrad.addColorStop(1, 'rgba(56, 189, 248, 0.78)');
+      ctx.fillStyle = glassGrad;
+      drawRoundRectPath(ctx, -88, -32, 176, 42, 4);
+      ctx.fill();
+      ctx.strokeStyle = '#0284C7';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      // Diagonal glass glare streaks
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(-64, -26);
+      ctx.lineTo(-42, 4);
+      ctx.moveTo(12, -26);
+      ctx.lineTo(34, 4);
+      ctx.stroke();
+
+      // Vertical brushed-aluminum mullions + frosted safety stripe
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.fillRect(-86, -13, 172, 6);
+      ctx.fillStyle = '#64748B';
+      for (const mx of [-88, -30, 30, 84]) {
+        ctx.fillRect(mx, -32, 4, 42);
+      }
+
+      // Top slim aluminum rail
+      ctx.fillStyle = '#94A3B8';
+      drawRoundRectPath(ctx, -90, -36, 180, 7, 3);
+      ctx.fill();
+      break;
+    }
+
+    case 'room-box': {
+      // 3D Extruded Indoor Room / Office / Clinic / Classroom Block
+      drawGroundShadow(ctx, 6, 48, 76, 26, 0.22);
+
+      // Front wall + roof deck
+      drawExtrudedBox(ctx, -68, -48, 136, 84, 24, 10, {
+        topA: '#F8FAFC',
+        topB: '#E2E8F0',
+        front: '#94A3B8',
+        stroke: '#334155',
+      });
+
+      // Frosted blue architectural ribbon window across front wall
+      ctx.fillStyle = '#38BDF8';
+      drawRoundRectPath(ctx, -52, 41, 104, 11, 3);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.fillRect(-48, 43, 38, 4);
+
+      // Recessed roof skylight panel
+      const skyGrad = ctx.createLinearGradient(-48, -34, 48, 22);
+      skyGrad.addColorStop(0, '#DBEAFE');
+      skyGrad.addColorStop(1, '#BFDBFE');
+      ctx.fillStyle = skyGrad;
+      drawRoundRectPath(ctx, -50, -32, 100, 52, 6);
+      ctx.fill();
+      ctx.strokeStyle = '#60A5FA';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Subtle architectural room cross lines
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, -32);
+      ctx.lineTo(0, 20);
+      ctx.moveTo(-50, -6);
+      ctx.lineTo(50, -6);
+      ctx.stroke();
+      break;
+    }
+
+    case 'fire-exit': {
+      // 3D Emergency Fire Exit Door with Glowing Green Overhead EXIT Sign
+      drawGroundShadow(ctx, 4, 38, 52, 16, 0.24);
+
+      // Heavy metal fire-door frame
+      drawExtrudedBox(ctx, -40, -52, 80, 82, 10, 7, {
+        topA: '#334155',
+        topB: '#1E293B',
+        front: '#0F172A',
+        stroke: '#0F172A',
+      });
+
+      // Fire-rated emerald/slate steel door leaf
+      const exitDoorGrad = ctx.createLinearGradient(-28, -40, 28, 30);
+      exitDoorGrad.addColorStop(0, '#10B981');
+      exitDoorGrad.addColorStop(1, '#047857');
+      ctx.fillStyle = exitDoorGrad;
+      drawRoundRectPath(ctx, -28, -40, 56, 70, 4);
+      ctx.fill();
+      ctx.strokeStyle = '#064E3B';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Small glass vision panel near top of door
+      ctx.fillStyle = '#BAE6FD';
+      drawRoundRectPath(ctx, -12, -32, 24, 20, 3);
+      ctx.fill();
+      ctx.strokeStyle = '#064E3B';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Horizontal silver panic push-bar
+      ctx.fillStyle = '#F8FAFC';
+      drawRoundRectPath(ctx, -22, 0, 44, 8, 3);
+      ctx.fill();
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Glowing green overhead "EXIT" lightbox sign
+      ctx.fillStyle = '#059669';
+      drawRoundRectPath(ctx, -34, -78, 68, 22, 6);
+      ctx.fill();
+      ctx.strokeStyle = '#A7F3D0';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 13px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(lang === 'ms' ? 'KELUAR' : 'EXIT', 0, -67);
+      break;
+    }
+
+    case 'security-gate': {
+      // 3D Stainless-Steel Indoor Access / Flap Barrier Turnstile Gate
+      drawGroundShadow(ctx, 2, 34, 68, 18, 0.22);
+
+      // Left & Right brushed-steel RFID pedestals
+      for (const px of [-54, 26]) {
+        drawExtrudedBox(ctx, px, -36, 28, 64, 14, 7, {
+          topA: '#F1F5F9',
+          topB: '#CBD5E1',
+          front: '#64748B',
+          stroke: '#334155',
+        });
+        // Glowing green/cyan RFID card reader pad on top
+        ctx.fillStyle = '#0F172A';
+        drawRoundRectPath(ctx, px + 5, -24, 18, 16, 4);
+        ctx.fill();
+        ctx.fillStyle = '#22C55E';
+        ctx.beginPath();
+        ctx.arc(px + 14, -16, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Red/glass retractable barrier flaps in the center lane
+      ctx.fillStyle = 'rgba(239, 68, 68, 0.72)';
+      ctx.strokeStyle = '#B91C1C';
+      ctx.lineWidth = 2;
+      drawRoundRectPath(ctx, -26, -8, 23, 18, 4);
+      ctx.fill();
+      ctx.stroke();
+      drawRoundRectPath(ctx, 3, -8, 23, 18, 4);
+      ctx.fill();
+      ctx.stroke();
+
+      // Forward lane green LED arrow on floor
+      ctx.fillStyle = '#10B981';
+      ctx.beginPath();
+      ctx.moveTo(0, -34);
+      ctx.lineTo(10, -20);
+      ctx.lineTo(-10, -20);
+      ctx.closePath();
+      ctx.fill();
+      break;
+    }
+
+    case 'toilet': {
+      // 3D Indoor Restroom / Toilet (WC) Module with Twin Doors & Iconic Header
+      drawGroundShadow(ctx, 4, 42, 66, 20, 0.24);
+
+      drawExtrudedBox(ctx, -56, -46, 112, 76, 16, 10, {
+        topA: '#FFFFFF',
+        topB: '#E0F2FE',
+        front: '#7DD3FC',
+        stroke: '#0369A1',
+      });
+
+      // Twin restroom cubicle doors (Blue + Rose accents)
+      ctx.fillStyle = '#0284C7';
+      drawRoundRectPath(ctx, -44, -22, 38, 46, 5);
+      ctx.fill();
+      ctx.fillStyle = '#EC4899';
+      drawRoundRectPath(ctx, 6, -22, 38, 46, 5);
+      ctx.fill();
+
+      // Crisp white gender / WC silhouettes
+      ctx.fillStyle = '#FFFFFF';
+      // Male figure
+      ctx.beginPath();
+      ctx.arc(-25, -10, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      drawRoundRectPath(ctx, -31, -3, 12, 16, 3);
+      ctx.fill();
+      // Female figure
+      ctx.beginPath();
+      ctx.arc(25, -10, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(25, -4);
+      ctx.lineTo(34, 13);
+      ctx.lineTo(16, 13);
+      ctx.closePath();
+      ctx.fill();
+
+      // Overhead WC Signboard
+      ctx.fillStyle = '#0369A1';
+      drawRoundRectPath(ctx, -32, -68, 64, 20, 6);
+      ctx.fill();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 12px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(lang === 'ms' ? 'TANDAS' : 'WC', 0, -58);
+      break;
+    }
+
+    case 'surau': {
+      // 3D Indoor Prayer Room / Surau Entrance with Warm Emerald Archway & Crescent
+      drawGroundShadow(ctx, 4, 42, 66, 20, 0.24);
+
+      drawExtrudedBox(ctx, -56, -46, 112, 76, 16, 10, {
+        topA: '#ECFDF5',
+        topB: '#D1FAE5',
+        front: '#34D399',
+        stroke: '#047857',
+      });
+
+      // Architectural pointed arch doorway
+      const archGrad = ctx.createLinearGradient(0, -34, 0, 26);
+      archGrad.addColorStop(0, '#047857');
+      archGrad.addColorStop(1, '#065F46');
+      ctx.fillStyle = archGrad;
+      ctx.beginPath();
+      ctx.moveTo(-26, 26);
+      ctx.lineTo(-26, -8);
+      ctx.quadraticCurveTo(-26, -32, 0, -38);
+      ctx.quadraticCurveTo(26, -32, 26, -8);
+      ctx.lineTo(26, 26);
+      ctx.closePath();
+      ctx.fill();
+
+      // Warm gold crescent moon emblem inside arch
+      ctx.fillStyle = '#FACC15';
+      ctx.beginPath();
+      ctx.arc(-2, -10, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#047857';
+      ctx.beginPath();
+      ctx.arc(3, -12, 9.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Overhead Surau / Prayer Room header
+      ctx.fillStyle = '#047857';
+      drawRoundRectPath(ctx, -38, -68, 76, 20, 6);
+      ctx.fill();
+      ctx.strokeStyle = '#FDE68A';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 12px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(lang === 'ms' ? 'SURAU' : 'PRAYER', 0, -58);
+      break;
+    }
+
+    case 'reception': {
+      // 3D Modern Curved Indoor Reception Desk with Monitor & Glowing Accent Strip
+      drawGroundShadow(ctx, 4, 34, 78, 22, 0.24);
+
+      // Curved front reception counter shell
+      drawExtrudedBox(ctx, -70, -24, 140, 44, 22, 18, {
+        topA: '#FFFFFF',
+        topB: '#F1F5F9',
+        front: '#0F4C81',
+        stroke: '#0C4A6E',
+      });
+
+      // Warm oak wood inlay desktop strip
+      ctx.fillStyle = '#D97706';
+      drawRoundRectPath(ctx, -56, -16, 112, 16, 7);
+      ctx.fill();
+
+      // Subtle glowing cyan LED under-counter stripe on front wall
+      ctx.fillStyle = '#38BDF8';
+      drawRoundRectPath(ctx, -54, 26, 108, 5, 2.5);
+      ctx.fill();
+
+      // Dual sleek desktop monitors
+      for (const mx of [-24, 16]) {
+        ctx.fillStyle = '#1E293B';
+        drawRoundRectPath(ctx, mx - 12, -26, 24, 14, 3);
+        ctx.fill();
+        ctx.fillStyle = '#38BDF8';
+        ctx.fillRect(mx - 9, -23, 18, 8);
+      }
+
+      // Concierge "i" / Reception badge on front facade
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(0, 14, 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0F4C81';
+      ctx.font = '800 12px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('i', 0, 14.5);
+      break;
+    }
+
+    case 'atm-kiosk': {
+      // 3D Standing Indoor ATM / Self-Service Touchscreen Kiosk
+      drawGroundShadow(ctx, 4, 36, 38, 14, 0.24);
+
+      drawExtrudedBox(ctx, -30, -48, 60, 74, 14, 9, {
+        topA: '#1E293B',
+        topB: '#0F172A',
+        front: '#334155',
+        stroke: '#0F172A',
+      });
+
+      // Glowing interactive sky-blue screen
+      const scrGrad = ctx.createLinearGradient(-20, -34, 20, -4);
+      scrGrad.addColorStop(0, '#38BDF8');
+      scrGrad.addColorStop(1, '#0284C7');
+      ctx.fillStyle = scrGrad;
+      drawRoundRectPath(ctx, -20, -34, 40, 30, 5);
+      ctx.fill();
+      ctx.strokeStyle = '#BAE6FD';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Keypad + cash/receipt slot
+      ctx.fillStyle = '#94A3B8';
+      drawRoundRectPath(ctx, -18, 4, 22, 12, 2);
+      ctx.fill();
+      ctx.fillStyle = '#22C55E';
+      drawRoundRectPath(ctx, 9, 5, 10, 4, 2);
+      ctx.fill();
+
+      // Illuminated ATM / KIOSK header bar
+      ctx.fillStyle = '#0284C7';
+      drawRoundRectPath(ctx, -24, -64, 48, 16, 5);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 10px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('ATM', 0, -56);
+      break;
+    }
+
+    case 'vending': {
+      // 3D Illuminated Indoor Vending / Coffee Machine
+      drawGroundShadow(ctx, 4, 38, 40, 15, 0.24);
+
+      drawExtrudedBox(ctx, -32, -52, 64, 80, 14, 8, {
+        topA: '#EF4444',
+        topB: '#B91C1C',
+        front: '#7F1D1D',
+        stroke: '#7F1D1D',
+      });
+
+      // Illuminated glass snack/drink display window
+      ctx.fillStyle = '#F8FAFC';
+      drawRoundRectPath(ctx, -24, -42, 34, 48, 4);
+      ctx.fill();
+
+      // Colorful drink cans / snacks rows inside glass
+      const rowColors = ['#0EA5E9', '#F59E0B', '#10B981', '#EC4899'];
+      for (let r = 0; r < 4; r++) {
+        ctx.fillStyle = rowColors[r];
+        for (let c = 0; c < 3; c++) {
+          drawRoundRectPath(ctx, -21 + c * 10, -38 + r * 11, 7, 8, 2);
+          ctx.fill();
+        }
+      }
+
+      // Coin/QR payment panel on right
+      ctx.fillStyle = '#1E293B';
+      drawRoundRectPath(ctx, 14, -36, 12, 30, 3);
+      ctx.fill();
+      ctx.fillStyle = '#38BDF8';
+      ctx.fillRect(16, -32, 8, 8);
+
+      // Bottom dispenser flap
+      ctx.fillStyle = '#1E293B';
+      drawRoundRectPath(ctx, -22, 12, 44, 10, 3);
+      ctx.fill();
+      break;
+    }
+
+    case 'sofa': {
+      // 3D Plush Modern Indoor Waiting Lounge 2-Seater Sofa
+      drawGroundShadow(ctx, 4, 28, 66, 20, 0.22);
+
+      // Backrest cushion
+      drawExtrudedBox(ctx, -56, -36, 112, 24, 10, 10, {
+        topA: '#6366F1',
+        topB: '#4F46E5',
+        front: '#3730A3',
+        stroke: '#312E81',
+      });
+
+      // Two plush seat cushions
+      drawExtrudedBox(ctx, -50, -14, 48, 36, 12, 9, {
+        topA: '#818CF8',
+        topB: '#6366F1',
+        front: '#4338CA',
+        stroke: '#312E81',
+      });
+      drawExtrudedBox(ctx, 2, -14, 48, 36, 12, 9, {
+        topA: '#818CF8',
+        topB: '#6366F1',
+        front: '#4338CA',
+        stroke: '#312E81',
+      });
+
+      // Left & Right padded armrests
+      for (const ax of [-64, 48]) {
+        drawExtrudedBox(ctx, ax, -24, 16, 46, 12, 7, {
+          topA: '#A5B4FC',
+          topB: '#6366F1',
+          front: '#3730A3',
+          stroke: '#312E81',
+        });
+      }
+      break;
+    }
+
+    case 'cafe-table': {
+      // 3D Indoor Lounge / Cafe Round Table with Two Chairs
+      drawGroundShadow(ctx, 2, 22, 58, 22, 0.2);
+
+      // Left & Right chairs tucked beside table
+      for (const cx of [-44, 44]) {
+        ctx.fillStyle = '#0369A1';
+        ctx.beginPath();
+        ctx.arc(cx, 6, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#38BDF8';
+        ctx.beginPath();
+        ctx.arc(cx, 0, 15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#0C4A6E';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      // Table pedestal shadow & 3D wooden tabletop
+      ctx.fillStyle = '#92400E';
+      ctx.beginPath();
+      ctx.ellipse(0, 7, 32, 28, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const tblGrad = ctx.createRadialGradient(-8, -8, 4, 0, 0, 34);
+      tblGrad.addColorStop(0, '#FDE68A');
+      tblGrad.addColorStop(0.65, '#F59E0B');
+      tblGrad.addColorStop(1, '#B45309');
+      ctx.fillStyle = tblGrad;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 32, 28, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#78350F';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      // Tiny coffee cup accent on table
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(10, -4, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#78350F';
+      ctx.beginPath();
+      ctx.arc(10, -4, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+
+    case 'plant-pot': {
+      // 3D Modern Ceramic Planter Pot with Lush Indoor Foliage
+      drawGroundShadow(ctx, 3, 28, 34, 14, 0.22);
+
+      // Ceramic planter pot (3D tapered cylinder)
+      const potGrad = ctx.createLinearGradient(-22, 0, 22, 28);
+      potGrad.addColorStop(0, '#F8FAFC');
+      potGrad.addColorStop(1, '#CBD5E1');
+      ctx.fillStyle = potGrad;
+      ctx.beginPath();
+      ctx.moveTo(-20, -2);
+      ctx.lineTo(20, -2);
+      ctx.lineTo(15, 28);
+      ctx.lineTo(-15, 28);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Pot rim + dark soil
+      ctx.fillStyle = '#78350F';
+      ctx.beginPath();
+      ctx.ellipse(0, -2, 20, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Layered lush indoor green leaves
+      const leaves: Array<{ x: number; y: number; rx: number; ry: number; rot: number; color: string }> = [
+        { x: -16, y: -16, rx: 14, ry: 8, rot: -0.6, color: '#059669' },
+        { x: 16, y: -16, rx: 14, ry: 8, rot: 0.6, color: '#059669' },
+        { x: -10, y: -28, rx: 13, ry: 8, rot: -0.3, color: '#10B981' },
+        { x: 11, y: -26, rx: 13, ry: 8, rot: 0.35, color: '#10B981' },
+        { x: 0, y: -32, rx: 11, ry: 15, rot: 0, color: '#34D399' },
+      ];
+      for (const lf of leaves) {
+        ctx.save();
+        ctx.translate(lf.x, lf.y);
+        ctx.rotate(lf.rot);
+        ctx.fillStyle = lf.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, lf.rx, lf.ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#065F46';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.restore();
+      }
+      break;
+    }
+
     case 'label': {
       // 3D Floating Map POI Callout Plate (Apple Maps / Google Maps style)
       const text = (item.label || (lang === 'en' ? 'Landmark' : 'Mercu Tanda')).trim();
@@ -1747,11 +2755,15 @@ export function clientToSceneCoords(
   }
 
   return {
-    x: Math.max(20, Math.min(SCENE_WIDTH - 20, Math.round(sx))),
-    y: Math.max(20, Math.min(SCENE_HEIGHT - 20, Math.round(sy))),
+    x: Math.max(-2400, Math.min(3400, Math.round(sx))),
+    y: Math.max(-2000, Math.min(2800, Math.round(sy))),
   };
 }
 
+/**
+ * Draws a 100% full-bleed infinite architectural indoor floor background & grid
+ * covering every pixel of the canvas viewport at any zoom level or pan offset.
+ */
 function drawNavMapBackdrop(
   ctx: CanvasRenderingContext2D,
   tilt3D: boolean,
@@ -1761,94 +2773,122 @@ function drawNavMapBackdrop(
   const fullW = bounds.maxX - bounds.minX;
   const fullH = bounds.maxY - bounds.minY;
 
+  // Warm Architectural Limestone full-bleed indoor building floor-plan surface across the ENTIRE canvas
+  const bg = ctx.createLinearGradient(0, bounds.minY, 0, bounds.maxY);
   if (tilt3D) {
-    // Full-bleed sky-to-map horizon atmospheric gradient extending past all viewport edges
-    const skyTop = Math.min(0, bounds.minY);
-    const skyBot = HORIZON_Y + 56;
-    const sky = ctx.createLinearGradient(0, skyTop, 0, skyBot);
-    sky.addColorStop(0, '#BAE0FA');
-    sky.addColorStop(0.55, '#DCF0FD');
-    sky.addColorStop(1, '#E8EFF5');
-    ctx.fillStyle = sky;
-    ctx.fillRect(bounds.minX, skyTop, fullW, skyBot - skyTop);
-
-    // Full-bleed sunlit map ground terrain
-    const groundBot = Math.max(SCENE_HEIGHT, bounds.maxY);
-    const ground = ctx.createLinearGradient(0, HORIZON_Y, 0, groundBot);
-    ground.addColorStop(0, '#E8EFF5');
-    ground.addColorStop(0.32, '#EDF3F8');
-    ground.addColorStop(1, '#DFEAEE');
-    ctx.fillStyle = ground;
-    ctx.fillRect(bounds.minX, HORIZON_Y, fullW, groundBot - HORIZON_Y);
-
-    // Soft park & campus architectural terrain blocks flanking the main road corridor
-    ctx.fillStyle = 'rgba(16, 185, 129, 0.09)';
-    ctx.beginPath();
-    ctx.moveTo(bounds.minX, HORIZON_Y + 26);
-    ctx.lineTo(255, HORIZON_Y + 26);
-    ctx.lineTo(145, groundBot);
-    ctx.lineTo(bounds.minX, groundBot);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = 'rgba(14, 165, 233, 0.065)';
-    ctx.beginPath();
-    ctx.moveTo(765, HORIZON_Y + 30);
-    ctx.lineTo(bounds.maxX, HORIZON_Y + 30);
-    ctx.lineTo(bounds.maxX, groundBot);
-    ctx.lineTo(865, groundBot);
-    ctx.closePath();
-    ctx.fill();
-
-    // Extended 3D perspective navigation grid lines
-    if (showGrid) {
-      ctx.strokeStyle = 'rgba(2, 132, 199, 0.08)';
-      ctx.lineWidth = 1.2;
-      for (let gx = -800; gx <= SCENE_WIDTH + 800; gx += 100) {
-        const p0 = projectNav3D(gx, 0);
-        const p1 = projectNav3D(gx, SCENE_HEIGHT * 1.45);
-        ctx.beginPath();
-        ctx.moveTo(p0.sx, p0.sy);
-        ctx.lineTo(p1.sx, p1.sy);
-        ctx.stroke();
-      }
-      for (let gy = 75; gy <= SCENE_HEIGHT * 1.4; gy += 75) {
-        const pL = projectNav3D(-800, gy);
-        const pR = projectNav3D(SCENE_WIDTH + 800, gy);
-        ctx.beginPath();
-        ctx.moveTo(pL.sx, pL.sy);
-        ctx.lineTo(pR.sx, pR.sy);
-        ctx.stroke();
-      }
-    }
+    bg.addColorStop(0, '#E6E2D8');
+    bg.addColorStop(0.28, '#F2EFE9');
+    bg.addColorStop(0.72, '#F7F5F0');
+    bg.addColorStop(1, '#E8E4DB');
   } else {
-    // Crisp bright full-bleed architectural 2D/isometric map plane
-    const bg = ctx.createLinearGradient(0, bounds.minY, 0, bounds.maxY);
-    bg.addColorStop(0, '#F0F6FB');
-    bg.addColorStop(1, '#E4EEF6');
-    ctx.fillStyle = bg;
-    ctx.fillRect(bounds.minX, bounds.minY, fullW, fullH);
-
-    if (showGrid) {
-      ctx.strokeStyle = 'rgba(2, 132, 199, 0.08)';
-      ctx.lineWidth = 1;
-      const step = 50;
-      const startX = Math.floor(bounds.minX / step) * step;
-      const startY = Math.floor(bounds.minY / step) * step;
-      for (let x = startX; x <= bounds.maxX; x += step) {
-        ctx.beginPath();
-        ctx.moveTo(x, bounds.minY);
-        ctx.lineTo(x, bounds.maxY);
-        ctx.stroke();
-      }
-      for (let y = startY; y <= bounds.maxY; y += step) {
-        ctx.beginPath();
-        ctx.moveTo(bounds.minX, y);
-        ctx.lineTo(bounds.maxX, y);
-        ctx.stroke();
-      }
-    }
+    bg.addColorStop(0, '#F4F1EA');
+    bg.addColorStop(1, '#EAE6DC');
   }
+  ctx.fillStyle = bg;
+  ctx.fillRect(bounds.minX, bounds.minY, fullW, fullH);
+
+  if (!showGrid) return;
+
+  if (tilt3D) {
+    // True 3D Converging Perspective Architectural Grid filling 100% of the screen edge-to-edge!
+    const safeMinY = Math.max(bounds.minY, PERSP_CY - TILT_Y_RATIO / PERSP_K + 220);
+    const tl = unprojectNav3D(bounds.minX, safeMinY);
+    const tr = unprojectNav3D(bounds.maxX, safeMinY);
+    const bl = unprojectNav3D(bounds.minX, bounds.maxY);
+    const br = unprojectNav3D(bounds.maxX, bounds.maxY);
+
+    const worldMinX = Math.max(-3600, Math.min(tl.x, bl.x) - 240);
+    const worldMaxX = Math.min(4600, Math.max(tr.x, br.x) + 240);
+    const worldMinY = Math.max(-1500, Math.min(tl.y, tr.y) - 180);
+    const worldMaxY = Math.min(2400, Math.max(bl.y, br.y) + 180);
+
+    const minorStep = 60;
+    const majorStep = 240;
+
+    const startX = Math.floor(worldMinX / minorStep) * minorStep;
+    const startY = Math.floor(worldMinY / minorStep) * minorStep;
+
+    // 1) Minor converging 3D perspective floor tile grid
+    ctx.strokeStyle = 'rgba(120, 113, 108, 0.14)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let gx = startX; gx <= worldMaxX; gx += minorStep) {
+      const p0 = projectNav3D(gx, worldMinY);
+      const p1 = projectNav3D(gx, worldMaxY);
+      ctx.moveTo(p0.sx, p0.sy);
+      ctx.lineTo(p1.sx, p1.sy);
+    }
+    for (let gy = startY; gy <= worldMaxY; gy += minorStep) {
+      const pL = projectNav3D(worldMinX, gy);
+      const pR = projectNav3D(worldMaxX, gy);
+      ctx.moveTo(pL.sx, pL.sy);
+      ctx.lineTo(pR.sx, pR.sy);
+    }
+    ctx.stroke();
+
+    // 2) Major structural module 3D perspective lines (every 4 tiles)
+    const majorStartX = Math.floor(worldMinX / majorStep) * majorStep;
+    const majorStartY = Math.floor(worldMinY / majorStep) * majorStep;
+
+    ctx.strokeStyle = 'rgba(15, 118, 110, 0.22)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (let gx = majorStartX; gx <= worldMaxX; gx += majorStep) {
+      const p0 = projectNav3D(gx, worldMinY);
+      const p1 = projectNav3D(gx, worldMaxY);
+      ctx.moveTo(p0.sx, p0.sy);
+      ctx.lineTo(p1.sx, p1.sy);
+    }
+    for (let gy = majorStartY; gy <= worldMaxY; gy += majorStep) {
+      const pL = projectNav3D(worldMinX, gy);
+      const pR = projectNav3D(worldMaxX, gy);
+      ctx.moveTo(pL.sx, pL.sy);
+      ctx.lineTo(pR.sx, pR.sy);
+    }
+    ctx.stroke();
+
+    // 3) Subtle 3D architectural depth fade only at the far top distance
+    const depthFade = ctx.createLinearGradient(0, bounds.minY, 0, bounds.minY + fullH * 0.18);
+    depthFade.addColorStop(0, 'rgba(230, 226, 216, 0.55)');
+    depthFade.addColorStop(1, 'rgba(230, 226, 216, 0)');
+    ctx.fillStyle = depthFade;
+    ctx.fillRect(bounds.minX, bounds.minY, fullW, fullH * 0.18);
+    return;
+  }
+
+  // Crisp 2D Top-Down Architectural Floor Grid across 100% of visible bounds
+  const minorStep = 50;
+  const majorStep = 200;
+  const startX = Math.floor(bounds.minX / minorStep) * minorStep;
+  const startY = Math.floor(bounds.minY / minorStep) * minorStep;
+
+  ctx.strokeStyle = 'rgba(120, 113, 108, 0.13)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let x = startX; x <= bounds.maxX; x += minorStep) {
+    ctx.moveTo(x, bounds.minY);
+    ctx.lineTo(x, bounds.maxY);
+  }
+  for (let y = startY; y <= bounds.maxY; y += minorStep) {
+    ctx.moveTo(bounds.minX, y);
+    ctx.lineTo(bounds.maxX, y);
+  }
+  ctx.stroke();
+
+  const majorStartX = Math.floor(bounds.minX / majorStep) * majorStep;
+  const majorStartY = Math.floor(bounds.minY / majorStep) * majorStep;
+  ctx.strokeStyle = 'rgba(15, 118, 110, 0.18)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  for (let x = majorStartX; x <= bounds.maxX; x += majorStep) {
+    ctx.moveTo(x, bounds.minY);
+    ctx.lineTo(x, bounds.maxY);
+  }
+  for (let y = majorStartY; y <= bounds.maxY; y += majorStep) {
+    ctx.moveTo(bounds.minX, y);
+    ctx.lineTo(bounds.maxX, y);
+  }
+  ctx.stroke();
 }
 
 function isFlatRoadKind(kind: SceneItemKind): boolean {
@@ -1857,7 +2897,9 @@ function isFlatRoadKind(kind: SceneItemKind): boolean {
     kind === 'road-turn-left' ||
     kind === 'road-turn-right' ||
     kind === 'junction-3' ||
-    kind === 'junction-4'
+    kind === 'junction-4' ||
+    kind === 'hall-floor' ||
+    kind === 'corridor-carpet'
   );
 }
 
@@ -1912,8 +2954,8 @@ function drawLiveNavHeadingOverlay(
     coneGrad.addColorStop(0, 'rgba(245, 158, 11, 0.62)');
     coneGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
   } else {
-    coneGrad.addColorStop(0, 'rgba(14, 165, 233, 0.56)');
-    coneGrad.addColorStop(1, 'rgba(14, 165, 233, 0)');
+    coneGrad.addColorStop(0, 'rgba(13, 148, 136, 0.56)');
+    coneGrad.addColorStop(1, 'rgba(13, 148, 136, 0)');
   }
   ctx.fillStyle = coneGrad;
   ctx.beginPath();
@@ -1978,7 +3020,7 @@ function drawLiveNavHeadingOverlay(
     ? 'rgba(225, 29, 72, 0.24)'
     : isOffCourse
     ? 'rgba(245, 158, 11, 0.26)'
-    : 'rgba(2, 132, 199, 0.22)';
+    : 'rgba(13, 148, 136, 0.22)';
   ctx.beginPath();
   ctx.arc(0, 0, 34, 0, Math.PI * 2);
   ctx.fill();
@@ -1988,14 +3030,14 @@ function drawLiveNavHeadingOverlay(
   ctx.beginPath();
   ctx.arc(0, 0, 23, 0, Math.PI * 2);
   ctx.fill();
-  ctx.strokeStyle = isUTurn ? '#E11D48' : isOffCourse ? '#D97706' : '#0284C7';
+  ctx.strokeStyle = isUTurn ? '#E11D48' : isOffCourse ? '#D97706' : '#0F766E';
   ctx.lineWidth = 3.5;
   ctx.stroke();
 
   // Rotated crisp navigation chevron inside the puck showing user's real-time phone aim
   ctx.save();
   ctx.rotate(userFacingRad);
-  ctx.fillStyle = isUTurn ? '#E11D48' : isOffCourse ? '#F59E0B' : '#0284C7';
+  ctx.fillStyle = isUTurn ? '#E11D48' : isOffCourse ? '#F59E0B' : '#0F766E';
   ctx.beginPath();
   ctx.moveTo(0, -15);
   ctx.lineTo(11, 11);
@@ -2063,7 +3105,7 @@ export function renderSceneToCanvas(
   if (!ctx) return;
 
   const lang = options?.lang ?? 'en';
-  const tilt3D = options?.tilt3D ?? false;
+  const tilt3D = options?.tilt3D ?? true;
   const showGrid = options?.showGrid !== false;
   const showQrOriginBadge = options?.showQrOriginBadge ?? false;
   const fillContainer = options?.fillContainer ?? false;
@@ -2139,54 +3181,38 @@ export function renderSceneToCanvas(
   });
 
   if (tilt3D) {
-    // 1) Render flat 3D asphalt roads & junctions onto offscreen plane, then perspective-warp in horizontal strips
-    const roadOff = getRoadOffscreenCanvas();
-    if (roadOff && flatRoads.length > 0) {
-      const rctx = roadOff.getContext('2d');
-      if (rctx) {
-        rctx.clearRect(0, 0, SCENE_WIDTH, SCENE_HEIGHT);
-        for (const road of flatRoads) {
-          rctx.save();
-          rctx.translate(road.x, road.y);
-          rctx.rotate((road.rotation * Math.PI) / 180);
-          rctx.scale(road.scale, road.scale);
-          drawSceneItemShape(rctx, road, lang);
-          rctx.restore();
-        }
-
-        const strips = 150;
-        const srcStep = SCENE_HEIGHT / strips;
-        for (let i = 0; i < strips; i++) {
-          const y0 = i * srcStep;
-          const y1 = (i + 1) * srcStep;
-          const p0 = projectNav3D(0, y0);
-          const p1 = projectNav3D(0, y1);
-          const dstW = SCENE_WIDTH * p0.depthScale;
-          const dstX = (SCENE_WIDTH - dstW) / 2;
-          const dstH = Math.max(1, p1.sy - p0.sy + 0.9);
-          ctx.drawImage(roadOff, 0, y0, SCENE_WIDTH, srcStep, dstX, p0.sy, dstW, dstH);
-        }
-      }
+    // 1) Render flat indoor corridors, hallways & lobby floors in TRUE 3D perspective
+    //    using per-item 2x Retina perspective warping (unbounded across the entire full screen!)
+    const sortedFlats = [...flatRoads].sort((a, b) => a.y - b.y);
+    for (const road of sortedFlats) {
+      drawFlatItemPerspective3D(ctx, road, lang);
     }
 
-    // Highlight selected road if in 3D tilt mode
+    // Highlight selected corridor/floor in 3D perspective
     if (options?.selectedItemId) {
       const selRoad = flatRoads.find((r) => r.id === options.selectedItemId);
       if (selRoad) {
         const p = projectNav3D(selRoad.x, selRoad.y);
         const r = (getPaletteItem(selRoad.kind).hitRadius + 10) * selRoad.scale * p.depthScale;
         ctx.save();
-        ctx.strokeStyle = '#0284C7';
+        ctx.strokeStyle = '#0D9488';
         ctx.lineWidth = 3.5;
         ctx.setLineDash([10, 8]);
-        drawRoundRectPath(ctx, p.sx - r, p.sy - r * 0.72, r * 2, r * 1.44, 16);
+        drawRoundRectPath(
+          ctx,
+          p.sx - r,
+          p.sy - r * TILT_Y_RATIO,
+          r * 2,
+          r * 2 * TILT_Y_RATIO,
+          16
+        );
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.restore();
       }
     }
 
-    // 2) Draw 3D upright landmarks, stairs, floating arrows & POI labels depth-sorted back-to-front
+    // 2) Draw 3D upright indoor walls, rooms, doors, lifts, escalators, furniture, arrows & POI labels
     for (const item of sortedUpright) {
       const p = projectNav3D(item.x, item.y);
       const effScale = item.scale * p.depthScale;
@@ -2199,7 +3225,7 @@ export function renderSceneToCanvas(
 
       if (options?.selectedItemId && item.id === options.selectedItemId) {
         const r = getPaletteItem(item.kind).hitRadius + 10;
-        ctx.strokeStyle = '#0284C7';
+        ctx.strokeStyle = '#0D9488';
         ctx.lineWidth = 3 / effScale;
         ctx.setLineDash([10 / effScale, 8 / effScale]);
         drawRoundRectPath(ctx, -r, -r, r * 2, r * 2, 14 / effScale);
@@ -2208,18 +3234,6 @@ export function renderSceneToCanvas(
       }
       ctx.restore();
     }
-
-    // Soft atmospheric horizon mist blend across the full visible width
-    const mist = ctx.createLinearGradient(0, HORIZON_Y - 12, 0, HORIZON_Y + 42);
-    mist.addColorStop(0, 'rgba(220, 240, 253, 0.85)');
-    mist.addColorStop(1, 'rgba(220, 240, 253, 0)');
-    ctx.fillStyle = mist;
-    ctx.fillRect(
-      visibleBounds.minX,
-      HORIZON_Y - 12,
-      visibleBounds.maxX - visibleBounds.minX,
-      54
-    );
   } else {
     // 2D / Isometric Plan View (all icons & roads still fully 3D extruded!)
     const drawAll = [...flatRoads, ...sortedUpright];
@@ -2232,7 +3246,7 @@ export function renderSceneToCanvas(
 
       if (options?.selectedItemId && item.id === options.selectedItemId) {
         const r = getPaletteItem(item.kind).hitRadius + 10;
-        ctx.strokeStyle = '#0284C7';
+        ctx.strokeStyle = '#0D9488';
         ctx.lineWidth = 3 / item.scale;
         ctx.setLineDash([10 / item.scale, 8 / item.scale]);
         drawRoundRectPath(ctx, -r, -r, r * 2, r * 2, 14 / item.scale);

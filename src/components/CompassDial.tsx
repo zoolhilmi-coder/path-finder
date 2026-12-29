@@ -31,7 +31,7 @@ export function CompassDial({ compass, targetBearing, compact = false }: Compass
   const cardinals = lang === 'en' ? ['N', 'E', 'S', 'W'] : ['U', 'T', 'S', 'B'];
 
   return (
-    <div className="bg-white/95 backdrop-blur-sm border border-sky-100 rounded-3xl p-4 sm:p-5 shadow-md shadow-sky-900/[0.04]">
+    <div className="bg-white/95 backdrop-blur-sm border border-stone-200/90 rounded-3xl p-4 sm:p-5 shadow-md shadow-stone-900/[0.04]">
       <div className="flex items-center justify-between gap-3 mb-4">
         <div>
           <h3 className="font-display text-sm font-bold text-slate-900">
@@ -49,7 +49,7 @@ export function CompassDial({ compass, targetBearing, compact = false }: Compass
           <button
             type="button"
             onClick={requestCompassPermission}
-            className="min-h-[44px] px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white text-xs font-bold hover:brightness-105 active:scale-[0.98] shadow-sm shadow-sky-500/20 transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5"
+            className="min-h-[44px] px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white text-xs font-bold hover:brightness-105 active:scale-[0.98] shadow-sm shadow-teal-900/20 transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5"
           >
             <Compass className="w-4 h-4 shrink-0" />
             {t.enableCompassBtn}
@@ -58,7 +58,7 @@ export function CompassDial({ compass, targetBearing, compact = false }: Compass
           <button
             type="button"
             onClick={() => setSimulatedHeading(targetBearing)}
-            className="min-h-[44px] px-3 py-2 rounded-xl border border-sky-200 bg-sky-50/70 text-[#0369A1] text-xs font-bold hover:bg-sky-100/80 active:scale-[0.98] transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5"
+            className="min-h-[44px] px-3 py-2 rounded-xl border border-teal-200 bg-teal-50/70 text-[#0F766E] text-xs font-bold hover:bg-teal-100/80 active:scale-[0.98] transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5"
             title={t.alignTitle}
           >
             <RotateCw className="w-3.5 h-3.5 shrink-0" />
@@ -161,13 +161,13 @@ export function CompassDial({ compass, targetBearing, compact = false }: Compass
                 y1="100"
                 x2="100"
                 y2="46"
-                stroke={alignment.aligned ? '#047857' : '#0F4C81'}
+                stroke={alignment.aligned ? '#047857' : '#0F766E'}
                 strokeWidth="4.5"
                 strokeLinecap="round"
               />
               <polygon
                 points="100,34 89,55 100,49 111,55"
-                fill={alignment.aligned ? '#047857' : '#0F4C81'}
+                fill={alignment.aligned ? '#047857' : '#0F766E'}
               />
               <line
                 x1="100"
@@ -206,7 +206,7 @@ export function CompassDial({ compass, targetBearing, compact = false }: Compass
             </div>
             <div className="rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2.5">
               <p className="text-[11px] text-slate-500">{t.targetBearingLabel}</p>
-              <p className="font-mono text-base font-bold text-[#0F4C81] tabular-nums mt-0.5">
+              <p className="font-mono text-base font-bold text-[#0F766E] tabular-nums mt-0.5">
                 {formatDegrees(targetBearing)}
               </p>
             </div>

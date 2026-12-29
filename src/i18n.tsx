@@ -254,6 +254,18 @@ export const translations = {
     qrCalibrateBackBtn: 'Kembali',
     qrCalibratedNote: 'Arah gyro dikunci mengikut poster QR',
     qrRecalibrateBtn: 'Selaras QR',
+    facingAlignBtnTitle: 'Tetapkan Arah Telefon (Mengadap QR / Laluan Depan)',
+    facingAlignHeading: 'Ke arah mana telefon anda menghadap?',
+    facingAlignSub: 'Pilih satu untuk melaras arah kompas & gyro telefon anda dengan tepat.',
+    facingQrBtn: 'Saya Mengadap QR',
+    facingQrSub: 'Telefon menghala tepat ke poster QR',
+    facingAheadBtn: 'Laluan Di Depan Saya',
+    facingAheadSub: (dest?: string) =>
+      dest ? `Mengadap laluan terus ke ${dest}` : 'Mengadap laluan lurus di hadapan',
+    facingLockedToast: (mode: 'qr' | 'ahead', deg: string) =>
+      mode === 'qr'
+        ? `Arah dikunci: Mengadap QR (${deg})`
+        : `Arah dikunci: Laluan Depan (${deg})`,
     // Hands-Free Auto-Advance & Voice Guidance
     handsFreeActive: 'Mod Jalan Automatik Aktif',
     handsFreeSub: 'Terus berjalan — arahan simpang bertukar automatik',
@@ -277,6 +289,34 @@ export const translations = {
     offCourseVoiceUTurn: 'Tersasar arah. Sila pusing balik ke arah bertentangan.',
     onCourseBadge: 'Arah Tepat · Teruskan Berjalan',
     offCourseTestHint: 'Uji Tersasar',
+    // Per-Junction Interactive Landmark & Turn Asking Prompt (Yes / No)
+    junctionCheckBadge: 'Semak Simpang',
+    junctionCheckYes: 'Ya',
+    junctionCheckNo: 'Tidak',
+    junctionCheckSeeLandmark: (landmark: string, side: 'left' | 'right' | 'ahead') =>
+      side === 'left'
+        ? `Adakah anda nampak ${landmark} di sebelah kiri?`
+        : side === 'right'
+        ? `Adakah anda nampak ${landmark} di sebelah kanan?`
+        : `Adakah anda nampak ${landmark} di hadapan?`,
+    junctionCheckAtNode: (nodeName: string) => `Adakah anda kini berada di ${nodeName}?`,
+    junctionCheckLandmarkConfirmedVoice: 'Disahkan. Teruskan berjalan mengikut laluan.',
+    junctionCheckLandmarkNoTitle: 'Belum nampak mercu tanda ini?',
+    junctionCheckLandmarkNoHint:
+      'Cuba pusing sekeliling perlahan-lahan, laraskan arah telefon, atau undur ke simpang sebelumnya.',
+    junctionCheckRecalibrateBtn: 'Laras Arah',
+    junctionCheckBackStepBtn: 'Simpang Sebelum',
+    junctionCheckAskAgainBtn: 'Semak Semula',
+    junctionCheckTurnPrompt: (nextName: string, action: 'left' | 'right' | 'other', instr: string) =>
+      action === 'left'
+        ? `Sudah jalan lagi — anda sudah sampai ke ${nextName} dan telah belok kiri?`
+        : action === 'right'
+        ? `Sudah jalan lagi — anda sudah sampai ke ${nextName} dan telah belok kanan?`
+        : `Sudah jalan lagi — anda sudah sampai ke ${nextName} (${instr})?`,
+    junctionCheckKeepWalkingHint: (meters: number) =>
+      `Teruskan berjalan ~${meters}m lagi. Tekan Ya sebaik sahaja anda sampai & belok.`,
+    junctionCheckReadyYesBtn: 'Ya, Sudah Sampai & Belok',
+    junctionCheckCollapsedLabel: 'Soalan Simpang (Ya / Tidak)',
     // Canvas Scene Editor
     canvasEditorTitle: 'Kanvas Pelan Simpang (Pilih & Seret Item)',
     canvasItemsUnit: 'item',
@@ -287,8 +327,8 @@ export const translations = {
     canvasRotateLabel: 'Pusing',
     canvasScaleLabel: 'Saiz',
     canvasLabelPlaceholder: 'Taip label teks pada item ini (cth: Lif A, Pintu Utama)...',
-    paletteRoads: 'Jalan & Simpang',
-    paletteObjects: 'Pintu, Lif & Objek',
+    paletteRoads: 'Koridor & Lantai',
+    paletteObjects: 'Item Bangunan',
     paletteArrows: 'Anak Panah Arah',
     paletteLabels: 'Label Teks',
     // Builder Header & Tabs
@@ -506,6 +546,18 @@ export const translations = {
     qrCalibrateBackBtn: 'Back',
     qrCalibratedNote: 'Gyro locked to QR poster direction',
     qrRecalibrateBtn: 'Re-align QR',
+    facingAlignBtnTitle: 'Set Phone Direction (Facing QR / Way Ahead)',
+    facingAlignHeading: 'Which way is your phone facing?',
+    facingAlignSub: 'Choose one so your phone knows its exact direction relative to the QR.',
+    facingQrBtn: "I'm Facing QR",
+    facingQrSub: 'Phone pointing directly at the QR poster',
+    facingAheadBtn: 'Way in Front of Me',
+    facingAheadSub: (dest?: string) =>
+      dest ? `Facing path ahead toward ${dest}` : 'Facing straight down the path ahead',
+    facingLockedToast: (mode: 'qr' | 'ahead', deg: string) =>
+      mode === 'qr'
+        ? `Direction locked: Facing QR (${deg})`
+        : `Direction locked: Way Ahead (${deg})`,
     // Hands-Free Auto-Advance & Voice Guidance
     handsFreeActive: 'Hands-Free Auto-Walk Active',
     handsFreeSub: 'Just walk — directions update automatically at each junction',
@@ -529,6 +581,34 @@ export const translations = {
     offCourseVoiceUTurn: 'Off course. Please make a U-turn.',
     onCourseBadge: 'On Track · Keep Walking',
     offCourseTestHint: 'Test Drift',
+    // Per-Junction Interactive Landmark & Turn Asking Prompt (Yes / No)
+    junctionCheckBadge: 'Junction Check',
+    junctionCheckYes: 'Yes',
+    junctionCheckNo: 'No',
+    junctionCheckSeeLandmark: (landmark: string, side: 'left' | 'right' | 'ahead') =>
+      side === 'left'
+        ? `Do you see the ${landmark} on your left?`
+        : side === 'right'
+        ? `Do you see the ${landmark} on your right?`
+        : `Do you see the ${landmark} ahead of you?`,
+    junctionCheckAtNode: (nodeName: string) => `Are you currently at ${nodeName}?`,
+    junctionCheckLandmarkConfirmedVoice: 'Confirmed. Keep walking along the path.',
+    junctionCheckLandmarkNoTitle: "Can't see this landmark yet?",
+    junctionCheckLandmarkNoHint:
+      'Look around slowly, recalibrate your phone direction, or go back to the previous junction.',
+    junctionCheckRecalibrateBtn: 'Align Phone',
+    junctionCheckBackStepBtn: 'Prev Junction',
+    junctionCheckAskAgainBtn: 'Check Again',
+    junctionCheckTurnPrompt: (nextName: string, action: 'left' | 'right' | 'other', instr: string) =>
+      action === 'left'
+        ? `Walked further — have you reached ${nextName} and turned left?`
+        : action === 'right'
+        ? `Walked further — have you reached ${nextName} and turned right?`
+        : `Walked further — have you reached ${nextName} (${instr})?`,
+    junctionCheckKeepWalkingHint: (meters: number) =>
+      `Keep walking ~${meters}m ahead. Tap Yes once you reach the junction & turn.`,
+    junctionCheckReadyYesBtn: "Yes, I've Reached & Turned",
+    junctionCheckCollapsedLabel: 'Junction Check (Yes / No)',
     // Canvas Scene Editor
     canvasEditorTitle: 'Junction Canvas Scene (Pick & Drag Items)',
     canvasItemsUnit: 'items',
@@ -539,8 +619,8 @@ export const translations = {
     canvasRotateLabel: 'Rotate',
     canvasScaleLabel: 'Size',
     canvasLabelPlaceholder: 'Type label text for this item (e.g. Lift A, Main Door)...',
-    paletteRoads: 'Roads & Junctions',
-    paletteObjects: 'Doors, Lift & Objects',
+    paletteRoads: 'Corridors & Floors',
+    paletteObjects: 'Indoor Items',
     paletteArrows: 'Direction Arrows',
     paletteLabels: 'Text Labels',
     // Builder Header & Tabs

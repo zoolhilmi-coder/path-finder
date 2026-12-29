@@ -161,8 +161,8 @@ export function SceneCanvasView({
       const dx = e.clientX - panStartRef.current.x;
       const dy = e.clientY - panStartRef.current.y;
       setPan({
-        x: Math.max(-480, Math.min(480, panStartRef.current.startPanX + dx)),
-        y: Math.max(-420, Math.min(420, panStartRef.current.startPanY + dy)),
+        x: Math.max(-1400, Math.min(1400, panStartRef.current.startPanX + dx)),
+        y: Math.max(-1200, Math.min(1200, panStartRef.current.startPanY + dy)),
       });
     }
   };
@@ -184,7 +184,7 @@ export function SceneCanvasView({
 
   if (fullScreen) {
     return (
-      <div className="fixed inset-0 z-0 w-screen h-[100dvh] bg-[#DCEEFB]">
+      <div className="fixed inset-0 z-0 w-screen h-[100dvh] bg-[#EAE7DF]">
         <canvas
           ref={canvasRef}
           aria-label={node.name}
@@ -200,7 +200,7 @@ export function SceneCanvasView({
           <div
             role="group"
             aria-label={lang === 'en' ? 'Map camera angle' : 'Sudut pandangan peta'}
-            className="fixed right-3 top-16 z-20 inline-flex flex-col items-center p-1 rounded-2xl bg-white/90 backdrop-blur-xl border border-sky-100 shadow-lg shadow-sky-900/10 gap-1"
+            className="fixed right-3 top-16 z-20 inline-flex flex-col items-center p-1 rounded-2xl bg-white/92 backdrop-blur-xl border border-stone-200/90 shadow-lg shadow-stone-900/10 gap-1"
           >
             <button
               type="button"
@@ -208,8 +208,8 @@ export function SceneCanvasView({
               aria-pressed={tilt3D}
               className={`min-h-[38px] min-w-[46px] px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1 whitespace-nowrap ${
                 tilt3D
-                  ? 'bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-sky-50 hover:text-slate-900'
+                  ? 'bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white shadow-xs'
+                  : 'text-slate-600 hover:bg-teal-50 hover:text-slate-900'
               }`}
             >
               <Box className="w-3.5 h-3.5 shrink-0" />
@@ -221,8 +221,8 @@ export function SceneCanvasView({
               aria-pressed={!tilt3D}
               className={`min-h-[38px] min-w-[46px] px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1 whitespace-nowrap ${
                 !tilt3D
-                  ? 'bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-sky-50 hover:text-slate-900'
+                  ? 'bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white shadow-xs'
+                  : 'text-slate-600 hover:bg-teal-50 hover:text-slate-900'
               }`}
             >
               <Layers className="w-3.5 h-3.5 shrink-0" />
@@ -235,8 +235,8 @@ export function SceneCanvasView({
   }
 
   return (
-    <figure className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white">
-      <div className="relative w-full aspect-[4/3] bg-[#E8EFF5]">
+    <figure className="relative overflow-hidden rounded-2xl border border-stone-200 bg-white">
+      <div className="relative w-full aspect-[4/3] bg-[#EAE7DF]">
         <canvas
           ref={canvasRef}
           aria-label={node.name}
@@ -247,7 +247,7 @@ export function SceneCanvasView({
           <div
             role="group"
             aria-label={lang === 'en' ? 'Map camera angle' : 'Sudut pandangan peta'}
-            className="absolute top-2.5 right-2.5 inline-flex items-center p-0.5 rounded-xl bg-white/92 backdrop-blur-md border border-slate-200/90 shadow-sm"
+            className="absolute top-2.5 right-2.5 inline-flex items-center p-0.5 rounded-xl bg-white/92 backdrop-blur-md border border-stone-200/90 shadow-sm"
           >
             <button
               type="button"
@@ -255,7 +255,7 @@ export function SceneCanvasView({
               aria-pressed={tilt3D}
               className={`min-h-[32px] px-2.5 rounded-[10px] text-[11px] font-bold transition-colors flex items-center gap-1 whitespace-nowrap ${
                 tilt3D
-                  ? 'bg-[#0284C7] text-white'
+                  ? 'bg-[#0F766E] text-white'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -268,7 +268,7 @@ export function SceneCanvasView({
               aria-pressed={!tilt3D}
               className={`min-h-[32px] px-2.5 rounded-[10px] text-[11px] font-bold transition-colors flex items-center gap-1 whitespace-nowrap ${
                 !tilt3D
-                  ? 'bg-[#0284C7] text-white'
+                  ? 'bg-[#0F766E] text-white'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
